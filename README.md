@@ -69,7 +69,7 @@ Banco de Dados 1 – Fundamentos
 
 ## Contato
 
-**Nome:** Guilherme Salomone Da Silva
+**Nome:** Guilherme Salomone
 
 **E-mail:** guisalomone725@gmail.com
 
