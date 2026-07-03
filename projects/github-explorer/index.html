@@ -1,0 +1,132 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8"/><meta name="viewport" content="width=device-width,initial-scale=1.0"/>
+<title>GitHub Explorer | GUIDEV</title>
+<link href="https://fonts.googleapis.com/css2?family=Sora:wght@300;400;600;700;800&display=swap" rel="stylesheet"/>
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css"/>
+<style>
+*,*::before,*::after{margin:0;padding:0;box-sizing:border-box}
+:root{--bg:#0F172A;--bg2:#111827;--bg3:#1E293B;--blue:#3B82F6;--blue-l:#60A5FA;--green:#22c55e;--white:#fff;--muted:#94A3B8}
+body{min-height:100vh;background:var(--bg);font-family:'Sora',sans-serif;color:var(--white);padding:1.5rem 1rem}
+.back{display:inline-flex;align-items:center;gap:.4rem;color:var(--muted);font-size:.78rem;text-decoration:none;background:rgba(15,23,42,.8);border:1px solid rgba(59,130,246,.2);padding:.4rem .8rem;border-radius:8px;transition:all .2s;margin-bottom:1.5rem}
+.back:hover{color:var(--white);border-color:var(--blue)}
+.app{max-width:900px;margin:0 auto}
+.hero{text-align:center;margin-bottom:2.5rem}
+.hero h1{font-size:2rem;font-weight:800;margin-bottom:.4rem}
+.hero h1 span{color:var(--blue)}
+.hero p{color:var(--muted);font-size:.88rem}
+.search-row{display:flex;gap:.7rem;margin-bottom:2rem}
+.search-wrap{flex:1;position:relative}
+.search-wrap i{position:absolute;left:1rem;top:50%;transform:translateY(-50%);color:var(--muted)}
+.search-wrap input{width:100%;background:var(--bg2);border:1px solid rgba(59,130,246,.2);border-radius:12px;padding:.85rem 1rem .85rem 2.8rem;color:var(--white);font-family:'Sora',sans-serif;font-size:.92rem;outline:none;transition:border .2s}
+.search-wrap input::placeholder{color:#475569}
+.search-wrap input:focus{border-color:var(--blue)}
+.search-btn{background:var(--blue);border:none;border-radius:12px;color:#fff;padding:.85rem 1.5rem;font-family:'Sora',sans-serif;font-size:.9rem;font-weight:700;cursor:pointer;white-space:nowrap;transition:all .2s;display:flex;align-items:center;gap:.5rem}
+.search-btn:hover{background:var(--blue-l)}
+.search-btn:disabled{opacity:.5;cursor:not-allowed}
+.recent-wrap{margin-bottom:1.5rem}
+.recent-label{font-size:.72rem;color:var(--muted);font-weight:700;letter-spacing:1px;text-transform:uppercase;margin-bottom:.6rem}
+.recent-tags{display:flex;gap:.5rem;flex-wrap:wrap}
+.recent-tag{background:var(--bg3);border:1px solid rgba(59,130,246,.15);border-radius:8px;padding:.3rem .8rem;font-size:.78rem;cursor:pointer;color:var(--muted);transition:all .2s}
+.recent-tag:hover{border-color:var(--blue);color:var(--blue-l)}
+/* PROFILE */
+#profile-section{display:none}
+.profile-card{background:var(--bg2);border:1px solid rgba(59,130,246,.15);border-radius:20px;padding:2rem;display:flex;gap:2rem;align-items:flex-start;margin-bottom:2rem;flex-wrap:wrap}
+.avatar{width:100px;height:100px;border-radius:50%;border:3px solid rgba(59,130,246,.3);flex-shrink:0}
+.profile-info{flex:1;min-width:200px}
+.profile-name{font-size:1.5rem;font-weight:800;margin-bottom:.2rem}
+.profile-login{color:var(--blue-l);font-size:.9rem;margin-bottom:.6rem}
+.profile-bio{color:var(--muted);font-size:.88rem;line-height:1.6;margin-bottom:1rem}
+.profile-meta{display:flex;flex-wrap:wrap;gap:.8rem;margin-bottom:1rem}
+.meta-item{display:flex;align-items:center;gap:.35rem;font-size:.8rem;color:var(--muted)}
+.meta-item i{color:var(--blue);font-size:.8rem}
+.profile-stats{display:grid;grid-template-columns:repeat(4,1fr);gap:.8rem;width:100%}
+.ps{background:var(--bg3);border-radius:12px;padding:.9rem;text-align:center}
+.ps-val{font-size:1.5rem;font-weight:800;color:var(--blue)}
+.ps-label{font-size:.7rem;color:var(--muted);font-weight:600;text-transform:uppercase;letter-spacing:.5px;margin-top:.2rem}
+.profile-actions{display:flex;gap:.7rem;flex-wrap:wrap;margin-top:1rem}
+.pa-btn{display:inline-flex;align-items:center;gap:.4rem;padding:.55rem 1.1rem;border-radius:8px;font-family:'Sora',sans-serif;font-size:.82rem;font-weight:600;cursor:pointer;transition:all .2s;text-decoration:none}
+.pa-primary{background:var(--blue);border:none;color:#fff}
+.pa-primary:hover{background:var(--blue-l)}
+.pa-outline{background:transparent;border:1px solid rgba(59,130,246,.3);color:var(--blue-l)}
+.pa-outline:hover{border-color:var(--blue);background:rgba(59,130,246,.08)}
+/* TABS */
+.tabs{display:flex;gap:.3rem;margin-bottom:1.5rem;border-bottom:1px solid rgba(255,255,255,.06);padding-bottom:0}
+.tab{padding:.7rem 1.2rem;font-family:'Sora',sans-serif;font-size:.85rem;font-weight:600;cursor:pointer;border:none;background:none;color:var(--muted);border-bottom:2px solid transparent;margin-bottom:-1px;transition:all .2s;display:flex;align-items:center;gap:.4rem}
+.tab.active{color:var(--white);border-color:var(--blue)}
+.tab:hover{color:var(--white)}
+.tab .tab-count{background:rgba(59,130,246,.15);border-radius:99px;padding:.1rem .5rem;font-size:.7rem;color:var(--blue-l)}
+/* REPOS */
+.repo-filters{display:flex;gap:.6rem;flex-wrap:wrap;margin-bottom:1.2rem}
+.repo-filter{background:var(--bg3);border:1px solid rgba(59,130,246,.1);border-radius:8px;padding:.35rem .85rem;font-size:.75rem;font-weight:600;cursor:pointer;color:var(--muted);transition:all .2s}
+.repo-filter.active,.repo-filter:hover{background:rgba(59,130,246,.1);border-color:rgba(59,130,246,.35);color:var(--blue-l)}
+.repos-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(380px,1fr));gap:1rem}
+.repo-card{background:var(--bg2);border:1px solid rgba(59,130,246,.1);border-radius:14px;padding:1.4rem;transition:all .2s;display:flex;flex-direction:column;gap:.7rem}
+.repo-card:hover{border-color:rgba(59,130,246,.35);transform:translateY(-3px);box-shadow:0 12px 30px rgba(0,0,0,.3)}
+.repo-top{display:flex;justify-content:space-between;align-items:flex-start;gap.5rem;gap:.5rem}
+.repo-name{font-size:.95rem;font-weight:700;color:var(--blue-l);text-decoration:none;transition:color .2s}
+.repo-name:hover{color:var(--white)}
+.repo-fork-badge{background:rgba(59,130,246,.1);border:1px solid rgba(59,130,246,.2);border-radius:99px;padding:.15rem .55rem;font-size:.65rem;color:var(--muted)}
+.repo-desc{font-size:.82rem;color:var(--muted);line-height:1.6;flex:1}
+.repo-meta{display:flex;align-items:center;gap:1rem;flex-wrap:wrap}
+.repo-meta-item{display:flex;align-items:center;gap:.3rem;font-size:.75rem;color:var(--muted)}
+.lang-dot{width:10px;height:10px;border-radius:50%;display:inline-block}
+.repo-topics{display:flex;gap:.4rem;flex-wrap:wrap}
+.topic{background:rgba(59,130,246,.08);border:1px solid rgba(59,130,246,.15);border-radius:99px;padding:.15rem .6rem;font-size:.68rem;color:var(--blue-l)}
+/* LOADING / ERROR */
+.loading-wrap,.error-wrap{text-align:center;padding:3rem 1rem}
+.spinner{width:40px;height:40px;border:3px solid rgba(59,130,246,.15);border-top-color:var(--blue);border-radius:50%;animation:spin .7s linear infinite;margin:0 auto 1rem}
+@keyframes spin{to{transform:rotate(360deg)}}
+.error-wrap i{font-size:2.5rem;color:var(--red,#ef4444);margin-bottom:.8rem;display:block}
+.error-wrap p{color:var(--muted)}
+#tab-gists-panel{padding:1rem 0;color:var(--muted);font-size:.88rem}
+.gist-card{background:var(--bg2);border:1px solid rgba(59,130,246,.1);border-radius:12px;padding:1.2rem;margin-bottom:.8rem;display:flex;align-items:center;justify-content:space-between;gap:1rem;flex-wrap:wrap}
+.gist-card a{color:var(--blue-l);text-decoration:none;font-size:.88rem;font-weight:600}
+.gist-card a:hover{color:var(--white)}
+.gist-files{font-size:.75rem;color:var(--muted)}
+@media(max-width:600px){.profile-card{flex-direction:column;align-items:center;text-align:center}.profile-meta{justify-content:center}.profile-stats{grid-template-columns:repeat(2,1fr)}.repos-grid{grid-template-columns:1fr}}
+</style>
+</head>
+<body>
+<div class="app">
+  <a href="../../index.html#projetos" class="back"><i class="fas fa-arrow-left"></i> Portfólio</a>
+  <div class="hero">
+    <h1><i class="fab fa-github"></i> GitHub <span>Explorer</span></h1>
+    <p>Explore perfis e repositórios diretamente da API oficial do GitHub</p>
+  </div>
+  <div class="search-row">
+    <div class="search-wrap">
+      <i class="fas fa-search"></i>
+      <input id="search-input" type="text" placeholder="Digite um usuário do GitHub..." />
+    </div>
+    <button class="search-btn" id="search-btn" onclick="searchUser()">
+      <i class="fas fa-search"></i> Buscar
+    </button>
+  </div>
+  <div class="recent-wrap" id="recent-wrap" style="display:none">
+    <div class="recent-label"><i class="fas fa-history"></i> Buscas recentes</div>
+    <div class="recent-tags" id="recent-tags"></div>
+  </div>
+  <div id="loading-wrap" style="display:none">
+    <div class="loading-wrap"><div class="spinner"></div><p style="color:var(--muted)">Buscando perfil...</p></div>
+  </div>
+  <div id="error-wrap" style="display:none">
+    <div class="error-wrap"><i class="fas fa-exclamation-circle"></i><p id="error-msg"></p></div>
+  </div>
+  <div id="profile-section">
+    <div class="profile-card" id="profile-card"></div>
+    <div class="tabs">
+      <button class="tab active" onclick="switchTab('repos',this)"><i class="fas fa-book"></i> Repositórios <span class="tab-count" id="tab-repo-count">0</span></button>
+      <button class="tab" onclick="switchTab('gists',this)"><i class="fas fa-code"></i> Gists <span class="tab-count" id="tab-gist-count">0</span></button>
+    </div>
+    <div id="tab-repos-panel">
+      <div class="repo-filters" id="repo-filters"></div>
+      <div class="repos-grid" id="repos-grid"></div>
+    </div>
+    <div id="tab-gists-panel" style="display:none"></div>
+  </div>
+</div>
+<script src="app.js"></script>
+</body>
+</html>

@@ -1,0 +1,129 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8"/><meta name="viewport" content="width=device-width,initial-scale=1.0"/>
+<title>Markdown Editor | GUIDEV</title>
+<link href="https://fonts.googleapis.com/css2?family=Sora:wght@400;600;700;800&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet"/>
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css"/>
+<style>
+*,*::before,*::after{margin:0;padding:0;box-sizing:border-box}
+:root{--bg:#0F172A;--bg2:#111827;--bg3:#1E293B;--blue:#3B82F6;--blue-l:#60A5FA;--white:#fff;--muted:#94A3B8;--border:rgba(59,130,246,.12)}
+body{height:100vh;background:var(--bg);font-family:'Sora',sans-serif;color:var(--white);display:flex;flex-direction:column;overflow:hidden}
+.topbar{display:flex;align-items:center;justify-content:space-between;padding:.7rem 1.2rem;background:var(--bg2);border-bottom:1px solid var(--border);flex-shrink:0;flex-wrap:wrap;gap:.5rem}
+.topbar-left{display:flex;align-items:center;gap:1rem}
+.back{display:inline-flex;align-items:center;gap:.4rem;color:var(--muted);font-size:.78rem;text-decoration:none;background:rgba(59,130,246,.08);border:1px solid rgba(59,130,246,.2);padding:.35rem .7rem;border-radius:7px;transition:all .2s}
+.back:hover{color:var(--white);border-color:var(--blue)}
+.logo{font-size:1rem;font-weight:800}
+.logo span{color:var(--blue)}
+.topbar-center{display:flex;gap:.3rem;align-items:center;flex-wrap:wrap}
+.tb-btn{background:var(--bg3);border:1px solid var(--border);border-radius:6px;color:var(--muted);padding:.35rem .65rem;cursor:pointer;font-family:'JetBrains Mono',monospace;font-size:.78rem;transition:all .2s;display:inline-flex;align-items:center;gap:.25rem}
+.tb-btn:hover{background:rgba(59,130,246,.12);border-color:var(--blue);color:var(--white)}
+.tb-sep{width:1px;height:20px;background:var(--border);margin:0 .3rem}
+.topbar-right{display:flex;gap:.5rem;flex-wrap:wrap}
+.action-btn{display:inline-flex;align-items:center;gap:.4rem;padding:.4rem .9rem;border-radius:7px;font-family:'Sora',sans-serif;font-size:.78rem;font-weight:700;cursor:pointer;transition:all .2s;border:none}
+.btn-export{background:var(--blue);color:#fff}
+.btn-export:hover{background:var(--blue-l)}
+.btn-copy{background:var(--bg3);border:1px solid var(--border);color:var(--muted)}
+.btn-copy:hover{color:var(--white);border-color:rgba(255,255,255,.2)}
+.btn-clear{background:rgba(239,68,68,.1);border:1px solid rgba(239,68,68,.2);color:#f87171}
+.btn-clear:hover{background:rgba(239,68,68,.2)}
+/* MAIN */
+.main{display:flex;flex:1;overflow:hidden}
+.pane{flex:1;display:flex;flex-direction:column;overflow:hidden}
+.pane-header{display:flex;align-items:center;justify-content:space-between;padding:.5rem 1rem;background:var(--bg2);border-bottom:1px solid var(--border);font-size:.75rem;font-weight:700;color:var(--muted);letter-spacing:1px;text-transform:uppercase;flex-shrink:0}
+.pane-header .word-count{font-size:.7rem;color:#475569;font-weight:400;letter-spacing:0}
+.divider{width:4px;background:var(--border);cursor:col-resize;transition:background .2s;flex-shrink:0}
+.divider:hover{background:var(--blue)}
+#editor{flex:1;background:var(--bg);border:none;outline:none;resize:none;color:var(--white);font-family:'JetBrains Mono',monospace;font-size:.9rem;line-height:1.8;padding:1.5rem;caret-color:var(--blue);overflow-y:auto}
+#editor::selection{background:rgba(59,130,246,.25)}
+#preview{flex:1;overflow-y:auto;padding:1.5rem 2rem;background:var(--bg);font-size:.9rem;line-height:1.8}
+/* MARKDOWN PREVIEW STYLES */
+#preview h1,#preview h2,#preview h3,#preview h4{font-weight:800;margin:1.2rem 0 .6rem;line-height:1.3}
+#preview h1{font-size:2rem;border-bottom:2px solid var(--border);padding-bottom:.5rem;color:var(--white)}
+#preview h2{font-size:1.5rem;border-bottom:1px solid var(--border);padding-bottom:.3rem;color:var(--blue-l)}
+#preview h3{font-size:1.2rem;color:var(--blue-l)}
+#preview h4{font-size:1rem;color:var(--muted)}
+#preview p{margin:.7rem 0;color:rgba(255,255,255,.85)}
+#preview a{color:var(--blue-l);text-decoration:underline}
+#preview code{background:rgba(59,130,246,.1);border:1px solid rgba(59,130,246,.15);border-radius:4px;padding:.1rem .4rem;font-family:'JetBrains Mono',monospace;font-size:.85em;color:#a5f3fc}
+#preview pre{background:#0a0f1a;border:1px solid rgba(59,130,246,.15);border-radius:10px;padding:1.2rem;overflow-x:auto;margin:.8rem 0}
+#preview pre code{background:none;border:none;padding:0;color:#a5f3fc;font-size:.85rem}
+#preview blockquote{border-left:4px solid var(--blue);padding:.5rem 1rem;background:rgba(59,130,246,.05);border-radius:0 8px 8px 0;margin:.8rem 0;color:var(--muted)}
+#preview ul,#preview ol{padding-left:1.5rem;margin:.5rem 0;color:rgba(255,255,255,.85)}
+#preview li{margin:.3rem 0}
+#preview table{width:100%;border-collapse:collapse;margin:.8rem 0;font-size:.88rem}
+#preview th{background:rgba(59,130,246,.1);padding:.6rem .9rem;text-align:left;border:1px solid var(--border);font-weight:700}
+#preview td{padding:.5rem .9rem;border:1px solid var(--border)}
+#preview tr:hover td{background:rgba(255,255,255,.02)}
+#preview hr{border:none;border-top:1px solid var(--border);margin:1.5rem 0}
+#preview img{max-width:100%;border-radius:8px}
+#preview strong{color:var(--white);font-weight:700}
+#preview em{color:var(--blue-l)}
+.status-bar{display:flex;align-items:center;gap:1.5rem;padding:.4rem 1.2rem;background:var(--bg2);border-top:1px solid var(--border);font-size:.72rem;color:#475569;flex-shrink:0}
+.status-item{display:flex;align-items:center;gap:.3rem}
+.status-item i{color:var(--blue);font-size:.7rem}
+.auto-saved{color:var(--muted)}
+.auto-saved.saving{color:var(--blue-l)}
+.tab-size-btn{background:none;border:none;color:#475569;cursor:pointer;font-family:'Sora',sans-serif;font-size:.72rem;transition:color .2s}
+.tab-size-btn:hover{color:var(--muted)}
+</style>
+</head>
+<body>
+<div class="topbar">
+  <div class="topbar-left">
+    <a href="../../index.html#projetos" class="back"><i class="fas fa-arrow-left"></i> Portfólio</a>
+    <div class="logo"><span>MD</span> Editor</div>
+  </div>
+  <div class="topbar-center">
+    <button class="tb-btn" onclick="insert('**','**','negrito')" title="Negrito"><b>B</b></button>
+    <button class="tb-btn" onclick="insert('*','*','itálico')" title="Itálico"><i>I</i></button>
+    <button class="tb-btn" onclick="insert('~~','~~','tachado')" title="Tachado"><s>S</s></button>
+    <button class="tb-btn" onclick="insert('`','`','código')" title="Código inline"><i class="fas fa-code"></i></button>
+    <div class="tb-sep"></div>
+    <button class="tb-btn" onclick="insertLine('# ')" title="H1">H1</button>
+    <button class="tb-btn" onclick="insertLine('## ')" title="H2">H2</button>
+    <button class="tb-btn" onclick="insertLine('### ')" title="H3">H3</button>
+    <div class="tb-sep"></div>
+    <button class="tb-btn" onclick="insertLine('- ')" title="Lista"><i class="fas fa-list-ul"></i></button>
+    <button class="tb-btn" onclick="insertLine('1. ')" title="Lista numerada"><i class="fas fa-list-ol"></i></button>
+    <button class="tb-btn" onclick="insertLine('> ')" title="Citação"><i class="fas fa-quote-right"></i></button>
+    <button class="tb-btn" onclick="insertLink()" title="Link"><i class="fas fa-link"></i></button>
+    <button class="tb-btn" onclick="insertCodeBlock()" title="Bloco de código"><i class="fas fa-terminal"></i></button>
+    <button class="tb-btn" onclick="insertTable()" title="Tabela"><i class="fas fa-table"></i></button>
+    <button class="tb-btn" onclick="insertLine('---')" title="Linha"><i class="fas fa-minus"></i></button>
+  </div>
+  <div class="topbar-right">
+    <button class="action-btn btn-copy" onclick="copyHTML()"><i class="fas fa-copy"></i> Copiar HTML</button>
+    <button class="action-btn btn-export" onclick="exportMD()"><i class="fas fa-download"></i> Exportar .md</button>
+    <button class="action-btn btn-clear" onclick="clearAll()"><i class="fas fa-trash"></i></button>
+  </div>
+</div>
+<div class="main">
+  <div class="pane">
+    <div class="pane-header">
+      <span><i class="fas fa-pen"></i> Editor</span>
+      <span class="word-count" id="word-count">0 palavras · 0 linhas</span>
+    </div>
+    <textarea id="editor" spellcheck="false" placeholder="# Olá, Mundo!&#10;&#10;Comece a escrever em **Markdown**..."></textarea>
+  </div>
+  <div class="divider" id="divider"></div>
+  <div class="pane">
+    <div class="pane-header">
+      <span><i class="fas fa-eye"></i> Visualização</span>
+      <span class="word-count" id="read-time"></span>
+    </div>
+    <div id="preview"></div>
+  </div>
+</div>
+<div class="status-bar">
+  <span class="status-item"><i class="fas fa-circle" style="color:#22c55e;font-size:.5rem"></i> <span class="auto-saved" id="auto-saved">Salvo automaticamente</span></span>
+  <span class="status-item"><i class="fas fa-text-width"></i> <span id="char-count">0 caracteres</span></span>
+  <span class="status-item"><i class="fas fa-code"></i> Markdown</span>
+  <span class="status-item" style="margin-left:auto">
+    <button class="tab-size-btn" onclick="toggleTheme()"><i class="fas fa-moon"></i> Tema</button>
+  </span>
+</div>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/marked/9.1.6/marked.min.js"></script>
+<script src="app.js"></script>
+</body>
+</html>

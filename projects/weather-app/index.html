@@ -1,0 +1,117 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8"/><meta name="viewport" content="width=device-width,initial-scale=1.0"/>
+<title>Weather App | GUIDEV</title>
+<link href="https://fonts.googleapis.com/css2?family=Sora:wght@300;400;600;700;800&display=swap" rel="stylesheet"/>
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css"/>
+<style>
+*,*::before,*::after{margin:0;padding:0;box-sizing:border-box}
+body{min-height:100vh;font-family:'Sora',sans-serif;color:#fff;background:#0F172A;transition:background 1s ease;overflow-x:hidden}
+body.sunny{background:linear-gradient(135deg,#1e3a5f 0%,#0f4c75 40%,#1b6ca8 100%)}
+body.cloudy{background:linear-gradient(135deg,#1e293b 0%,#334155 60%,#475569 100%)}
+body.rainy{background:linear-gradient(135deg,#0f1923 0%,#1a2744 50%,#243b55 100%)}
+body.night{background:linear-gradient(135deg,#0a0e1a 0%,#0f172a 50%,#1a1f3c 100%)}
+body.snow{background:linear-gradient(135deg,#c9d6e3 0%,#a8c0d6 100%);color:#1e293b}
+.back{position:fixed;top:1rem;left:1rem;display:inline-flex;align-items:center;gap:.4rem;font-size:.78rem;text-decoration:none;background:rgba(0,0,0,.3);border:1px solid rgba(255,255,255,.15);padding:.4rem .8rem;border-radius:8px;transition:all .2s;z-index:100;backdrop-filter:blur(10px);color:inherit}
+.back:hover{background:rgba(0,0,0,.5)}
+.app{max-width:520px;margin:0 auto;padding:5rem 1.5rem 2rem}
+.search-row{display:flex;gap:.6rem;margin-bottom:2rem}
+.search-input{flex:1;background:rgba(255,255,255,.1);border:1px solid rgba(255,255,255,.15);border-radius:12px;padding:.8rem 1rem;color:#fff;font-family:'Sora',sans-serif;font-size:.9rem;outline:none;backdrop-filter:blur(10px);transition:all .2s}
+.search-input::placeholder{color:rgba(255,255,255,.4)}
+.search-input:focus{border-color:rgba(255,255,255,.4);background:rgba(255,255,255,.15)}
+.search-btn,.locate-btn{background:rgba(255,255,255,.15);border:1px solid rgba(255,255,255,.2);border-radius:12px;color:#fff;padding:.8rem 1rem;cursor:pointer;transition:all .2s;backdrop-filter:blur(10px);font-size:.9rem}
+.search-btn:hover,.locate-btn:hover{background:rgba(255,255,255,.25)}
+#weather-main{display:none;animation:fadeIn .6s ease}
+@keyframes fadeIn{from{opacity:0;transform:translateY(20px)}to{opacity:1;transform:translateY(0)}}
+.weather-card{background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.12);border-radius:24px;padding:2rem;backdrop-filter:blur(20px);margin-bottom:1rem}
+.city-row{display:flex;justify-content:space-between;align-items:flex-start;margin-bottom:1rem}
+.city-name{font-size:1.6rem;font-weight:800}
+.city-meta{font-size:.82rem;opacity:.7;margin-top:.2rem}
+.local-time{font-size:.82rem;opacity:.7;text-align:right}
+.main-temp{display:flex;align-items:center;gap:1rem;margin-bottom.8rem;margin-bottom:.8rem}
+.temp-big{font-size:6rem;font-weight:800;line-height:1}
+.weather-icon{font-size:4rem}
+.weather-desc{font-size:1.1rem;font-weight:600;opacity:.9;text-transform:capitalize;margin-bottom:.3rem}
+.feels-like{font-size:.85rem;opacity:.7}
+.details-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:.8rem;margin-top:1.2rem}
+.detail{background:rgba(255,255,255,.06);border-radius:12px;padding:.9rem;display:flex;align-items:center;gap.7rem;gap:.7rem}
+.detail-icon{font-size:1.2rem;opacity:.8;min-width:24px}
+.detail-info{min-width:0}
+.detail-label{font-size:.68rem;opacity:.6;font-weight:600;letter-spacing.5px;letter-spacing:.5px;text-transform:uppercase}
+.detail-val{font-size:.95rem;font-weight:700}
+.uv-bar{height:6px;background:rgba(255,255,255,.1);border-radius:99px;margin-top:.3rem;overflow:hidden}
+.uv-fill{height:100%;border-radius:99px;background:linear-gradient(90deg,#22c55e,#f59e0b,#ef4444)}
+/* FORECAST */
+.forecast-card{background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.1);border-radius:16px;padding:1.2rem}
+.forecast-title{font-size:.75rem;font-weight:700;opacity:.6;letter-spacing:1.5px;text-transform:uppercase;margin-bottom:1rem}
+.forecast-row{display:flex;gap:.5rem;overflow-x:auto;padding-bottom:.3rem}
+.forecast-row::-webkit-scrollbar{height:3px}
+.forecast-row::-webkit-scrollbar-track{background:rgba(255,255,255,.05)}
+.forecast-row::-webkit-scrollbar-thumb{background:rgba(255,255,255,.2);border-radius:99px}
+.fc-item{background:rgba(255,255,255,.06);border-radius:12px;padding:.8rem .6rem;text-align:center;min-width:70px;flex-shrink:0;border:1px solid rgba(255,255,255,.08);transition:all .2s}
+.fc-item:hover,.fc-item.active{background:rgba(255,255,255,.15);border-color:rgba(255,255,255,.25)}
+.fc-day{font-size:.7rem;opacity:.7;margin-bottom.3rem;margin-bottom:.3rem;font-weight:600}
+.fc-icon{font-size:1.4rem;margin:.3rem 0}
+.fc-temp{font-size:.85rem;font-weight:700}
+.fc-min{font-size:.72rem;opacity:.5}
+/* AIR QUALITY */
+.aq-card{background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.1);border-radius:16px;padding:1.2rem;margin-top:1rem}
+.aq-title{font-size:.75rem;font-weight:700;opacity:.6;letter-spacing:1.5px;text-transform:uppercase;margin-bottom:1rem}
+.aq-row{display:flex;gap:.5rem;flex-wrap:wrap}
+.aq-item{flex:1;min-width:80px;background:rgba(255,255,255,.06);border-radius:10px;padding:.7rem;text-align:center}
+.aq-val{font-size:1rem;font-weight:700}
+.aq-label{font-size:.65rem;opacity:.6;text-transform:uppercase}
+.error-msg{background:rgba(239,68,68,.15);border:1px solid rgba(239,68,68,.3);border-radius:12px;padding:1rem;text-align:center;font-size:.85rem;margin-top:.5rem;display:none}
+.error-msg.show{display:block}
+.skeleton{background:rgba(255,255,255,.08);border-radius:8px;animation:shimmer 1.5s ease-in-out infinite}
+@keyframes shimmer{0%,100%{opacity:.4}50%{opacity:.8}}
+.recent-cities{margin-bottom:1.2rem;display:flex;gap:.5rem;flex-wrap:wrap}
+.city-pill{background:rgba(255,255,255,.1);border:1px solid rgba(255,255,255,.15);border-radius:99px;padding:.3rem .85rem;font-size:.78rem;cursor:pointer;transition:all .2s}
+.city-pill:hover{background:rgba(255,255,255,.2)}
+</style>
+</head>
+<body>
+<a href="../../index.html#projetos" class="back"><i class="fas fa-arrow-left"></i> Portfólio</a>
+<div class="app">
+  <div class="search-row">
+    <input class="search-input" id="city-input" placeholder="Buscar cidade..." type="text"/>
+    <button class="search-btn" onclick="search()"><i class="fas fa-search"></i></button>
+    <button class="locate-btn" onclick="locate()" title="Usar minha localização"><i class="fas fa-location-arrow"></i></button>
+  </div>
+  <div class="recent-cities" id="recent-cities"></div>
+  <div class="error-msg" id="error-msg"></div>
+  <div id="weather-main">
+    <div class="weather-card">
+      <div class="city-row">
+        <div><div class="city-name" id="city-name">—</div><div class="city-meta" id="city-meta">—</div></div>
+        <div class="local-time" id="local-time">—</div>
+      </div>
+      <div class="main-temp">
+        <div class="temp-big" id="temp">—°</div>
+        <div class="weather-icon" id="w-icon">🌤</div>
+      </div>
+      <div class="weather-desc" id="w-desc">—</div>
+      <div class="feels-like" id="feels">Sensação: —°</div>
+      <div class="details-grid">
+        <div class="detail"><span class="detail-icon">💧</span><div class="detail-info"><div class="detail-label">Umidade</div><div class="detail-val" id="humidity">—</div></div></div>
+        <div class="detail"><span class="detail-icon">💨</span><div class="detail-info"><div class="detail-label">Vento</div><div class="detail-val" id="wind">—</div></div></div>
+        <div class="detail"><span class="detail-icon">👁</span><div class="detail-info"><div class="detail-label">Visibilidade</div><div class="detail-val" id="visibility">—</div></div></div>
+        <div class="detail"><span class="detail-icon">🌡</span><div class="detail-info"><div class="detail-label">Pressão</div><div class="detail-val" id="pressure">—</div></div></div>
+        <div class="detail"><span class="detail-icon">🌅</span><div class="detail-info"><div class="detail-label">Nascer do sol</div><div class="detail-val" id="sunrise">—</div></div></div>
+        <div class="detail"><span class="detail-icon">🌇</span><div class="detail-info"><div class="detail-label">Pôr do sol</div><div class="detail-val" id="sunset">—</div></div></div>
+      </div>
+    </div>
+    <div class="forecast-card">
+      <div class="forecast-title"><i class="fas fa-calendar-week"></i> Previsão 5 dias</div>
+      <div class="forecast-row" id="forecast-row"></div>
+    </div>
+    <div class="aq-card">
+      <div class="aq-title"><i class="fas fa-wind"></i> Qualidade do Ar</div>
+      <div class="aq-row" id="aq-row"></div>
+    </div>
+  </div>
+</div>
+<script src="app.js"></script>
+</body>
+</html>

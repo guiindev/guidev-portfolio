@@ -1,0 +1,125 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width,initial-scale=1.0"/>
+<title>Lista de Tarefas | GUIDEV</title>
+<link href="https://fonts.googleapis.com/css2?family=Sora:wght@300;400;600;700&display=swap" rel="stylesheet"/>
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css"/>
+<style>
+*,*::before,*::after{margin:0;padding:0;box-sizing:border-box}
+body{min-height:100vh;background:#0F172A;font-family:'Sora',sans-serif;color:#fff;padding:2rem 1rem}
+.back{display:inline-flex;align-items:center;gap:.4rem;color:#94A3B8;font-size:.82rem;text-decoration:none;background:rgba(15,23,42,.8);border:1px solid rgba(59,130,246,.2);padding:.45rem .9rem;border-radius:8px;transition:all .2s;margin-bottom:2rem}
+.back:hover{color:#fff;border-color:#3B82F6}
+.container{max-width:560px;margin:0 auto}
+header{text-align:center;margin-bottom:2rem}
+header h1{font-size:2rem;font-weight:800}
+header h1 span{color:#3B82F6}
+header p{color:#94A3B8;font-size:.88rem;margin-top:.4rem}
+.stats{display:flex;gap:1rem;justify-content:center;margin-bottom:1.5rem}
+.stat{background:#111827;border:1px solid rgba(59,130,246,.15);border-radius:10px;padding:.6rem 1.2rem;font-size:.8rem;color:#94A3B8;text-align:center}
+.stat strong{display:block;font-size:1.3rem;font-weight:700;color:#3B82F6}
+.input-row{display:flex;gap:.7rem;margin-bottom:1rem}
+.input-row input{flex:1;background:#111827;border:1px solid rgba(59,130,246,.2);border-radius:10px;padding:.8rem 1rem;color:#fff;font-family:'Sora',sans-serif;font-size:.9rem;outline:none;transition:border .2s}
+.input-row input::placeholder{color:#475569}
+.input-row input:focus{border-color:#3B82F6}
+.input-row button{background:#3B82F6;border:none;border-radius:10px;color:#fff;padding:.8rem 1.2rem;cursor:pointer;font-size:1.1rem;transition:all .2s}
+.input-row button:hover{background:#60A5FA;transform:scale(1.05)}
+.filters{display:flex;gap:.5rem;margin-bottom:1.2rem}
+.filter{background:#111827;border:1px solid rgba(59,130,246,.15);border-radius:8px;color:#94A3B8;font-family:'Sora',sans-serif;font-size:.78rem;font-weight:600;padding:.4rem .9rem;cursor:pointer;transition:all .2s}
+.filter.active,.filter:hover{background:rgba(59,130,246,.15);border-color:#3B82F6;color:#fff}
+.list{display:flex;flex-direction:column;gap:.6rem}
+.task{background:#111827;border:1px solid rgba(59,130,246,.1);border-radius:12px;padding:1rem 1.2rem;display:flex;align-items:center;gap:.9rem;transition:all .25s;animation:slideIn .3s ease}
+@keyframes slideIn{from{opacity:0;transform:translateY(-10px)}to{opacity:1;transform:translateY(0)}}
+.task:hover{border-color:rgba(59,130,246,.3)}
+.task.done .task-text{text-decoration:line-through;color:#475569}
+.check{width:22px;height:22px;min-width:22px;border-radius:50%;border:2px solid rgba(59,130,246,.4);cursor:pointer;display:flex;align-items:center;justify-content:center;transition:all .2s;font-size:.7rem}
+.check:hover{border-color:#3B82F6}
+.task.done .check{background:#3B82F6;border-color:#3B82F6;color:#fff}
+.task-text{flex:1;font-size:.9rem;word-break:break-word}
+.task-date{font-size:.7rem;color:#475569;white-space:nowrap}
+.del{background:rgba(239,68,68,.1);border:none;border-radius:6px;color:#f87171;cursor:pointer;padding:.3rem .5rem;transition:all .2s;font-size:.8rem}
+.del:hover{background:rgba(239,68,68,.3)}
+.empty{text-align:center;padding:3rem 1rem;color:#475569}
+.empty i{font-size:3rem;margin-bottom:1rem;display:block;color:rgba(59,130,246,.2)}
+.clear-done{display:none;background:rgba(239,68,68,.1);border:1px solid rgba(239,68,68,.2);border-radius:8px;color:#f87171;font-family:'Sora',sans-serif;font-size:.78rem;font-weight:600;padding:.5rem 1rem;cursor:pointer;margin-top:.8rem;width:100%;transition:all .2s}
+.clear-done:hover{background:rgba(239,68,68,.25)}
+.clear-done.show{display:block}
+</style>
+</head>
+<body>
+<div class="container">
+  <a href="../../index.html#projetos" class="back"><i class="fas fa-arrow-left"></i> Voltar ao Portfólio</a>
+  <header>
+    <h1>To<span>Do</span> List</h1>
+    <p>Organize suas tarefas com estilo</p>
+  </header>
+  <div class="stats">
+    <div class="stat"><strong id="s-total">0</strong>Total</div>
+    <div class="stat"><strong id="s-done" style="color:#4ade80">0</strong>Feitas</div>
+    <div class="stat"><strong id="s-pend" style="color:#fbbf24">0</strong>Pendentes</div>
+  </div>
+  <div class="input-row">
+    <input id="inp" type="text" placeholder="Adicionar nova tarefa..." maxlength="120"/>
+    <button onclick="add()"><i class="fas fa-plus"></i></button>
+  </div>
+  <div class="filters">
+    <button class="filter active" data-f="all" onclick="setFilter(this,'all')">Todas</button>
+    <button class="filter" data-f="pending" onclick="setFilter(this,'pending')">Pendentes</button>
+    <button class="filter" data-f="done" onclick="setFilter(this,'done')">Concluídas</button>
+  </div>
+  <div class="list" id="list"></div>
+  <button class="clear-done" id="clear-btn" onclick="clearDone()">
+    <i class="fas fa-trash"></i> Limpar concluídas
+  </button>
+</div>
+<script>
+let tasks=JSON.parse(localStorage.getItem('guidev-tasks')||'[]');
+let filter='all';
+function save(){localStorage.setItem('guidev-tasks',JSON.stringify(tasks))}
+function add(){
+  const v=document.getElementById('inp').value.trim();
+  if(!v)return;
+  tasks.unshift({id:Date.now(),text:v,done:false,date:new Date().toLocaleDateString('pt-BR')});
+  document.getElementById('inp').value='';
+  save();render();
+}
+function toggle(id){
+  tasks=tasks.map(t=>t.id===id?{...t,done:!t.done}:t);
+  save();render();
+}
+function del(id){
+  tasks=tasks.filter(t=>t.id!==id);
+  save();render();
+}
+function clearDone(){tasks=tasks.filter(t=>!t.done);save();render()}
+function setFilter(btn,f){
+  document.querySelectorAll('.filter').forEach(b=>b.classList.remove('active'));
+  btn.classList.add('active');filter=f;render();
+}
+function render(){
+  const done=tasks.filter(t=>t.done).length;
+  document.getElementById('s-total').textContent=tasks.length;
+  document.getElementById('s-done').textContent=done;
+  document.getElementById('s-pend').textContent=tasks.length-done;
+  const cb=document.getElementById('clear-btn');
+  cb.classList.toggle('show',done>0);
+  const vis=tasks.filter(t=>filter==='all'?true:filter==='done'?t.done:!t.done);
+  const list=document.getElementById('list');
+  if(!vis.length){
+    list.innerHTML='<div class="empty"><i class="fas fa-clipboard-list"></i><p>Nenhuma tarefa aqui!</p></div>';
+    return;
+  }
+  list.innerHTML=vis.map(t=>`
+    <div class="task${t.done?' done':''}">
+      <div class="check" onclick="toggle(${t.id})">${t.done?'<i class="fas fa-check"></i>':''}</div>
+      <span class="task-text">${t.text}</span>
+      <span class="task-date">${t.date}</span>
+      <button class="del" onclick="del(${t.id})"><i class="fas fa-trash"></i></button>
+    </div>`).join('');
+}
+document.getElementById('inp').addEventListener('keydown',e=>{if(e.key==='Enter')add()});
+render();
+</script>
+</body>
+</html>

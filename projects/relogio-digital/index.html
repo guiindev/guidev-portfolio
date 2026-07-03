@@ -1,0 +1,118 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width,initial-scale=1.0"/>
+<title>Relógio Digital | GUIDEV</title>
+<link href="https://fonts.googleapis.com/css2?family=Sora:wght@300;400;600;700;800&display=swap" rel="stylesheet"/>
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css"/>
+<style>
+*,*::before,*::after{margin:0;padding:0;box-sizing:border-box}
+:root{--bg:#0F172A;--bg2:#111827;--blue:#3B82F6;--blue-l:#60A5FA}
+body{min-height:100vh;background:var(--bg);font-family:'Sora',sans-serif;display:flex;flex-direction:column;align-items:center;justify-content:center;color:#fff;padding:1rem;transition:background .4s}
+body.light{background:#f1f5f9;color:#0F172A}
+body.light .clock-wrap{background:#fff;border-color:rgba(59,130,246,.2);box-shadow:0 20px 60px rgba(0,0,0,.1)}
+body.light .seg{background:#f1f5f9;border-color:rgba(59,130,246,.1);color:#0F172A}
+body.light .seg:hover{background:#e2e8f0}
+body.light .date-str{color:#64748B}
+body.light .label{color:#94A3B8}
+.back{position:fixed;top:1rem;left:1rem;display:inline-flex;align-items:center;gap:.4rem;color:#94A3B8;font-size:.78rem;text-decoration:none;background:rgba(15,23,42,.8);border:1px solid rgba(59,130,246,.2);padding:.4rem .8rem;border-radius:8px;transition:all .2s;z-index:10}
+.back:hover{color:#fff;border-color:var(--blue)}
+.theme-btn{position:fixed;top:1rem;right:1rem;background:rgba(59,130,246,.1);border:1px solid rgba(59,130,246,.25);border-radius:8px;color:var(--blue-l);padding:.5rem .9rem;font-family:'Sora',sans-serif;font-size:.8rem;cursor:pointer;display:flex;align-items:center;gap:.4rem;transition:all .2s}
+.theme-btn:hover{background:rgba(59,130,246,.2)}
+.clock-wrap{background:var(--bg2);border:1px solid rgba(59,130,246,.15);border-radius:24px;padding:3rem 3.5rem;text-align:center;box-shadow:0 24px 60px rgba(0,0,0,.4);position:relative;overflow:hidden}
+.clock-wrap::before{content:'';position:absolute;top:-50%;left:-50%;width:200%;height:200%;background:radial-gradient(circle at 50% 50%,rgba(59,130,246,.05),transparent 60%);pointer-events:none}
+.time{font-size:clamp(4rem,15vw,8rem);font-weight:800;letter-spacing:-2px;line-height:1;font-variant-numeric:tabular-nums;text-shadow:0 0 40px rgba(59,130,246,.3)}
+.time .colon{color:var(--blue);animation:colonBlink .5s step-end infinite}
+@keyframes colonBlink{0%,100%{opacity:1}50%{opacity:.2}}
+.seconds-display{font-size:2rem;font-weight:600;color:var(--blue-l);margin:.3rem 0 .5rem;font-variant-numeric:tabular-nums}
+.date-str{color:#94A3B8;font-size:.95rem;font-weight:500;margin-bottom:2rem;text-transform:capitalize}
+.progress-wrap{width:100%;height:4px;background:rgba(255,255,255,.06);border-radius:99px;margin-bottom:2rem;overflow:hidden}
+.progress{height:100%;background:linear-gradient(90deg,var(--blue),var(--blue-l));border-radius:99px;transition:width 1s linear}
+.segments{display:flex;justify-content:center;gap:.8rem;margin-top:.5rem}
+.seg{background:rgba(59,130,246,.08);border:1px solid rgba(59,130,246,.15);border-radius:10px;padding:.5rem 1rem;min-width:70px;cursor:default;transition:all .2s}
+.seg:hover{background:rgba(59,130,246,.15);border-color:var(--blue)}
+.seg .val{font-size:1.4rem;font-weight:700;font-variant-numeric:tabular-nums;color:var(--blue)}
+.seg .label{font-size:.65rem;color:#64748B;font-weight:600;letter-spacing:1px;text-transform:uppercase}
+.alarm-row{margin-top:2rem;display:flex;gap:.7rem;align-items:center;justify-content:center;flex-wrap:wrap}
+.alarm-row input{background:rgba(59,130,246,.05);border:1px solid rgba(59,130,246,.2);border-radius:8px;color:#fff;font-family:'Sora',sans-serif;padding:.45rem .8rem;font-size:.85rem;outline:none;width:110px}
+body.light .alarm-row input{background:#f1f5f9;color:#0F172A;border-color:rgba(59,130,246,.3)}
+.alarm-row button{background:var(--blue);border:none;border-radius:8px;color:#fff;font-family:'Sora',sans-serif;font-size:.82rem;font-weight:600;padding:.45rem 1rem;cursor:pointer;transition:all .2s}
+.alarm-row button:hover{background:var(--blue-l)}
+#alarm-status{font-size:.78rem;color:var(--blue-l);font-weight:600;text-align:center;min-height:1.1rem;margin-top:.4rem}
+</style>
+</head>
+<body>
+<a href="../../index.html#projetos" class="back"><i class="fas fa-arrow-left"></i> Portfólio</a>
+<button class="theme-btn" id="theme-btn" onclick="toggleTheme()">
+  <i class="fas fa-moon" id="theme-icon"></i> <span id="theme-label">Modo Claro</span>
+</button>
+<div class="clock-wrap">
+  <div class="time"><span id="h">00</span><span class="colon">:</span><span id="m">00</span></div>
+  <div class="seconds-display"><span id="s">00</span><small style="font-size:.8rem;color:#64748B"> seg</small></div>
+  <div class="date-str" id="date"></div>
+  <div class="progress-wrap"><div class="progress" id="prog"></div></div>
+  <div class="segments">
+    <div class="seg"><div class="val" id="seg-h">00</div><div class="label">Horas</div></div>
+    <div class="seg"><div class="val" id="seg-m">00</div><div class="label">Min</div></div>
+    <div class="seg"><div class="val" id="seg-s">00</div><div class="label">Seg</div></div>
+    <div class="seg"><div class="val" id="seg-ms">000</div><div class="label">ms</div></div>
+  </div>
+  <div class="alarm-row">
+    <input type="time" id="alarm-inp" placeholder="Alarme"/>
+    <button onclick="setAlarm()"><i class="fas fa-bell"></i> Definir alarme</button>
+    <button onclick="clearAlarm()" style="background:rgba(239,68,68,.3);border:1px solid rgba(239,68,68,.3)"><i class="fas fa-times"></i></button>
+  </div>
+  <div id="alarm-status"></div>
+</div>
+<script>
+let alarm=null, alarmFired=false, dark=true;
+function pad(n,l=2){return String(n).padStart(l,'0')}
+function tick(){
+  const now=new Date();
+  const h=pad(now.getHours()),m=pad(now.getMinutes()),s=pad(now.getSeconds());
+  const ms=pad(now.getMilliseconds(),3);
+  document.getElementById('h').textContent=h;
+  document.getElementById('m').textContent=m;
+  document.getElementById('s').textContent=s;
+  document.getElementById('seg-h').textContent=h;
+  document.getElementById('seg-m').textContent=m;
+  document.getElementById('seg-s').textContent=s;
+  document.getElementById('seg-ms').textContent=ms;
+  const pct=(now.getSeconds()/60)*100;
+  document.getElementById('prog').style.width=pct+'%';
+  const days=['Domingo','Segunda-feira','Terça-feira','Quarta-feira','Quinta-feira','Sexta-feira','Sábado'];
+  const months=['Janeiro','Fevereiro','Março','Abril','Maio','Junho','Julho','Agosto','Setembro','Outubro','Novembro','Dezembro'];
+  document.getElementById('date').textContent=
+    days[now.getDay()]+', '+now.getDate()+' de '+months[now.getMonth()]+' de '+now.getFullYear();
+  if(alarm&&!alarmFired){
+    const cur=h+':'+m;
+    if(cur===alarm&&now.getSeconds()===0){alarmFired=true;triggerAlarm();}
+  }
+}
+function setAlarm(){
+  const v=document.getElementById('alarm-inp').value;
+  if(!v){document.getElementById('alarm-status').textContent='Defina um horário!';return}
+  alarm=v;alarmFired=false;
+  document.getElementById('alarm-status').textContent='⏰ Alarme definido para '+v;
+}
+function clearAlarm(){
+  alarm=null;alarmFired=false;
+  document.getElementById('alarm-inp').value='';
+  document.getElementById('alarm-status').textContent='Alarme removido.';
+}
+function triggerAlarm(){
+  document.getElementById('alarm-status').textContent='🔔 ALARME! '+alarm;
+  try{new Audio('https://actions.google.com/sounds/v1/alarms/alarm_clock.ogg').play()}catch(e){}
+  alert('⏰ Alarme: '+alarm);
+}
+function toggleTheme(){
+  dark=!dark;
+  document.body.classList.toggle('light',!dark);
+  document.getElementById('theme-icon').className=dark?'fas fa-moon':'fas fa-sun';
+  document.getElementById('theme-label').textContent=dark?'Modo Claro':'Modo Escuro';
+}
+setInterval(tick,50);tick();
+</script>
+</body>
+</html>

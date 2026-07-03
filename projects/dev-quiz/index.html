@@ -1,0 +1,177 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8"/><meta name="viewport" content="width=device-width,initial-scale=1.0"/>
+<title>Dev Quiz | GUIDEV</title>
+<link href="https://fonts.googleapis.com/css2?family=Sora:wght@300;400;600;700;800&display=swap" rel="stylesheet"/>
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css"/>
+<style>
+*,*::before,*::after{margin:0;padding:0;box-sizing:border-box}
+:root{--bg:#0F172A;--bg2:#111827;--bg3:#1E293B;--blue:#3B82F6;--blue-l:#60A5FA;--green:#22c55e;--red:#ef4444;--yellow:#f59e0b;--purple:#a855f7;--white:#fff;--muted:#94A3B8}
+body{min-height:100vh;background:var(--bg);font-family:'Sora',sans-serif;color:var(--white);display:flex;flex-direction:column;align-items:center;padding:1rem 1rem 3rem}
+.back{align-self:flex-start;display:inline-flex;align-items:center;gap:.4rem;color:var(--muted);font-size:.78rem;text-decoration:none;background:rgba(15,23,42,.8);border:1px solid rgba(59,130,246,.2);padding:.4rem .8rem;border-radius:8px;transition:all .2s;margin-bottom:1.5rem}
+.back:hover{color:var(--white);border-color:var(--blue)}
+.app{width:100%;max-width:760px}
+/* HEADER */
+.quiz-header{text-align:center;margin-bottom:2.5rem}
+.quiz-logo{font-size:2.2rem;font-weight:800;margin-bottom:.3rem}
+.quiz-logo span{color:var(--blue)}
+.quiz-sub{color:var(--muted);font-size:.88rem}
+/* SCREEN: HOME */
+#screen-home{animation:fadeUp .4s ease}
+.home-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:1rem;margin-bottom:2rem}
+.cat-card{background:var(--bg2);border:2px solid transparent;border-radius:16px;padding:1.5rem;text-align:center;cursor:pointer;transition:all .25s;position:relative;overflow:hidden}
+.cat-card::before{content:'';position:absolute;inset:0;opacity:0;transition:opacity .25s}
+.cat-card:hover{transform:translateY(-4px)}
+.cat-card.selected{border-color:var(--blue);box-shadow:0 0 0 1px var(--blue),0 12px 32px rgba(59,130,246,.2)}
+.cat-icon{font-size:2.5rem;margin-bottom:.7rem}
+.cat-name{font-size:.95rem;font-weight:700}
+.cat-count{font-size:.75rem;color:var(--muted);margin-top:.2rem}
+.diff-row{display:flex;gap:.7rem;justify-content:center;margin-bottom:2rem;flex-wrap:wrap}
+.diff-btn{padding:.55rem 1.4rem;border-radius:99px;border:2px solid;font-family:'Sora',sans-serif;font-size:.82rem;font-weight:700;cursor:pointer;transition:all .2s;background:transparent}
+.diff-btn.easy{border-color:var(--green);color:var(--green)}
+.diff-btn.medium{border-color:var(--yellow);color:var(--yellow)}
+.diff-btn.hard{border-color:var(--red);color:var(--red)}
+.diff-btn.active.easy{background:var(--green);color:#fff}
+.diff-btn.active.medium{background:var(--yellow);color:#000}
+.diff-btn.active.hard{background:var(--red);color:#fff}
+.start-btn{width:100%;padding:1rem;background:var(--blue);border:none;border-radius:12px;color:#fff;font-family:'Sora',sans-serif;font-size:1.05rem;font-weight:700;cursor:pointer;transition:all .2s;box-shadow:0 4px 20px rgba(59,130,246,.4)}
+.start-btn:hover{background:var(--blue-l);transform:translateY(-2px)}
+.start-btn:disabled{opacity:.4;cursor:not-allowed;transform:none}
+/* SCREEN: QUIZ */
+#screen-quiz{display:none;animation:fadeUp .4s ease}
+.quiz-top{display:flex;align-items:center;justify-content:space-between;margin-bottom:1.5rem;flex-wrap:wrap;gap:.8rem}
+.quiz-info{display:flex;align-items:center;gap.6rem;gap:.6rem}
+.badge-cat{background:rgba(59,130,246,.12);border:1px solid rgba(59,130,246,.25);border-radius:99px;padding:.3rem .9rem;font-size:.75rem;font-weight:700;color:var(--blue-l)}
+.xp-bar-wrap{flex:1;min-width:120px}
+.xp-label{font-size:.7rem;color:var(--muted);margin-bottom:.3rem;display:flex;justify-content:space-between}
+.xp-bar{height:6px;background:rgba(255,255,255,.06);border-radius:99px;overflow:hidden}
+.xp-fill{height:100%;background:linear-gradient(90deg,var(--purple),var(--blue));border-radius:99px;transition:width .5s ease}
+.timer-ring{position:relative;width:56px;height:56px}
+.timer-ring svg{transform:rotate(-90deg)}
+.timer-ring circle{fill:none;stroke-width:4}
+.timer-bg{stroke:rgba(255,255,255,.06)}
+.timer-prog{stroke:var(--blue);stroke-linecap:round;transition:stroke-dashoffset .9s linear,stroke .3s}
+.timer-text{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;font-size:.85rem;font-weight:800}
+.progress-wrap{margin-bottom:1.5rem}
+.progress-label{display:flex;justify-content:space-between;font-size:.75rem;color:var(--muted);margin-bottom:.5rem}
+.progress-bar{height:6px;background:rgba(255,255,255,.06);border-radius:99px;overflow:hidden}
+.progress-fill{height:100%;background:linear-gradient(90deg,var(--blue),var(--blue-l));border-radius:99px;transition:width .4s ease}
+.question-card{background:var(--bg2);border:1px solid rgba(59,130,246,.1);border-radius:20px;padding:2rem;margin-bottom:1.5rem}
+.q-category{font-size:.72rem;font-weight:700;color:var(--blue);letter-spacing:2px;text-transform:uppercase;margin-bottom:.8rem}
+.q-text{font-size:1.05rem;font-weight:600;line-height:1.6;margin-bottom:.3rem}
+.q-code{background:#0F172A;border-radius:10px;padding:.9rem 1rem;font-family:monospace;font-size:.82rem;color:#a5f3fc;margin-top:.8rem;line-height:1.6;overflow-x:auto;border:1px solid rgba(96,165,250,.15)}
+.options-grid{display:grid;grid-template-columns:1fr 1fr;gap:.7rem}
+.option-btn{background:var(--bg3);border:2px solid transparent;border-radius:12px;padding:.9rem 1rem;color:var(--white);font-family:'Sora',sans-serif;font-size:.88rem;font-weight:500;cursor:pointer;text-align:left;transition:all .2s;display:flex;align-items:center;gap:.7rem;line-height:1.4}
+.option-btn:hover:not(:disabled){border-color:rgba(59,130,246,.5);background:rgba(59,130,246,.08);transform:translateX(3px)}
+.option-btn.correct{border-color:var(--green)!important;background:rgba(34,197,94,.1)!important;color:var(--green)!important}
+.option-btn.wrong{border-color:var(--red)!important;background:rgba(239,68,68,.1)!important;color:var(--red)!important;opacity:.7}
+.option-btn:disabled{cursor:not-allowed}
+.opt-letter{width:26px;height:26px;min-width:26px;border-radius:6px;background:rgba(255,255,255,.06);display:flex;align-items:center;justify-content:center;font-size:.72rem;font-weight:800}
+.feedback{padding:1rem 1.2rem;border-radius:12px;margin-bottom:1rem;display:none;font-size:.88rem;font-weight:600;line-height:1.5}
+.feedback.show{display:flex;align-items:flex-start;gap:.7rem}
+.feedback.ok{background:rgba(34,197,94,.1);border:1px solid rgba(34,197,94,.25);color:var(--green)}
+.feedback.err{background:rgba(239,68,68,.1);border:1px solid rgba(239,68,68,.25);color:#fca5a5}
+.next-btn{width:100%;padding:.85rem;background:var(--blue);border:none;border-radius:12px;color:#fff;font-family:'Sora',sans-serif;font-size:.95rem;font-weight:700;cursor:pointer;transition:all .2s;display:none}
+.next-btn.show{display:block}
+.next-btn:hover{background:var(--blue-l)}
+/* SCREEN: RESULT */
+#screen-result{display:none;text-align:center;animation:fadeUp .4s ease}
+.result-trophy{font-size:5rem;margin-bottom:1rem;animation:bounce .6s ease}
+@keyframes bounce{0%,100%{transform:scale(1)}40%{transform:scale(1.2)}}
+.result-title{font-size:1.8rem;font-weight:800;margin-bottom:.4rem}
+.result-sub{color:var(--muted);font-size:.92rem;margin-bottom:2rem}
+.result-stats{display:grid;grid-template-columns:repeat(4,1fr);gap:1rem;margin-bottom:2rem}
+.rs{background:var(--bg2);border:1px solid rgba(59,130,246,.1);border-radius:14px;padding:1.2rem}
+.rs-val{font-size:1.8rem;font-weight:800;margin-bottom:.2rem}
+.rs-label{font-size:.72rem;color:var(--muted);font-weight:600;text-transform:uppercase;letter-spacing:.5px}
+.ranking{background:var(--bg2);border:1px solid rgba(59,130,246,.1);border-radius:16px;padding:1.5rem;margin-bottom:2rem;text-align:left}
+.ranking h3{font-size:.82rem;font-weight:700;color:var(--muted);letter-spacing:2px;text-transform:uppercase;margin-bottom:1rem}
+.rank-item{display:flex;align-items:center;gap.8rem;gap:.8rem;padding:.6rem 0;border-bottom:1px solid rgba(255,255,255,.04)}
+.rank-item:last-child{border:none}
+.rank-pos{width:28px;font-size:.82rem;font-weight:800;color:var(--muted)}
+.rank-pos.gold{color:#f59e0b}.rank-pos.silver{color:#94A3B8}.rank-pos.bronze{color:#b45309}
+.rank-name{flex:1;font-size:.88rem;font-weight:600}
+.rank-score{font-size:.85rem;font-weight:700;color:var(--blue-l)}
+.result-btns{display:flex;gap:1rem;justify-content:center;flex-wrap:wrap}
+.rb{padding:.8rem 2rem;border-radius:10px;font-family:'Sora',sans-serif;font-size:.9rem;font-weight:700;cursor:pointer;transition:all .2s}
+.rb-primary{background:var(--blue);border:none;color:#fff;box-shadow:0 4px 16px rgba(59,130,246,.3)}
+.rb-primary:hover{background:var(--blue-l)}
+.rb-outline{background:transparent;border:2px solid rgba(255,255,255,.15);color:var(--white)}
+.rb-outline:hover{border-color:var(--white)}
+@keyframes fadeUp{from{opacity:0;transform:translateY(20px)}to{opacity:1;transform:translateY(0)}}
+@media(max-width:520px){.options-grid{grid-template-columns:1fr}.result-stats{grid-template-columns:repeat(2,1fr)}}
+</style>
+</head>
+<body>
+<a href="../../index.html#projetos" class="back"><i class="fas fa-arrow-left"></i> Portfólio</a>
+<div class="app">
+  <div class="quiz-header">
+    <div class="quiz-logo"><span>&lt;</span>Dev<span>Quiz/&gt;</span></div>
+    <p class="quiz-sub">Teste seus conhecimentos em programação</p>
+  </div>
+  <!-- HOME -->
+  <div id="screen-home">
+    <div class="home-grid" id="cat-grid"></div>
+    <div class="diff-row">
+      <button class="diff-btn easy active" onclick="setDiff('easy',this)"><i class="fas fa-leaf"></i> Fácil</button>
+      <button class="diff-btn medium" onclick="setDiff('medium',this)"><i class="fas fa-fire"></i> Médio</button>
+      <button class="diff-btn hard" onclick="setDiff('hard',this)"><i class="fas fa-skull"></i> Difícil</button>
+    </div>
+    <button class="start-btn" id="start-btn" onclick="startQuiz()" disabled>
+      <i class="fas fa-play"></i> Selecione uma categoria para começar
+    </button>
+  </div>
+  <!-- QUIZ -->
+  <div id="screen-quiz">
+    <div class="quiz-top">
+      <div class="quiz-info">
+        <span class="badge-cat" id="badge-cat">HTML</span>
+        <span style="font-size:.8rem;color:var(--muted)" id="streak-label"></span>
+      </div>
+      <div class="xp-bar-wrap">
+        <div class="xp-label"><span>XP</span><span id="xp-label">0 / 100</span></div>
+        <div class="xp-bar"><div class="xp-fill" id="xp-fill" style="width:0%"></div></div>
+      </div>
+      <div class="timer-ring">
+        <svg width="56" height="56" viewBox="0 0 56 56">
+          <circle class="timer-bg" cx="28" cy="28" r="24"/>
+          <circle class="timer-prog" id="timer-circle" cx="28" cy="28" r="24" stroke-dasharray="150.8" stroke-dashoffset="0"/>
+        </svg>
+        <div class="timer-text" id="timer-text">20</div>
+      </div>
+    </div>
+    <div class="progress-wrap">
+      <div class="progress-label"><span id="q-progress">Pergunta 1 de 10</span><span id="score-label">0 pts</span></div>
+      <div class="progress-bar"><div class="progress-fill" id="q-bar" style="width:0%"></div></div>
+    </div>
+    <div class="question-card">
+      <div class="q-category" id="q-cat-label"></div>
+      <div class="q-text" id="q-text"></div>
+      <div class="q-code" id="q-code" style="display:none"></div>
+    </div>
+    <div class="options-grid" id="options"></div>
+    <div class="feedback" id="feedback"></div>
+    <button class="next-btn" id="next-btn" onclick="nextQuestion()">Próxima <i class="fas fa-arrow-right"></i></button>
+  </div>
+  <!-- RESULT -->
+  <div id="screen-result">
+    <div class="result-trophy" id="result-trophy">🏆</div>
+    <div class="result-title" id="result-title">Excelente!</div>
+    <div class="result-sub" id="result-sub"></div>
+    <div class="result-stats">
+      <div class="rs"><div class="rs-val" id="rs-score" style="color:var(--blue)">0</div><div class="rs-label">Pontos</div></div>
+      <div class="rs"><div class="rs-val" id="rs-acc" style="color:var(--green)">0%</div><div class="rs-label">Acertos</div></div>
+      <div class="rs"><div class="rs-val" id="rs-streak" style="color:var(--yellow)">0</div><div class="rs-label">Sequência</div></div>
+      <div class="rs"><div class="rs-val" id="rs-xp" style="color:var(--purple)">0</div><div class="rs-label">XP Ganho</div></div>
+    </div>
+    <div class="ranking"><h3><i class="fas fa-trophy"></i> Ranking Local</h3><div id="rank-list"></div></div>
+    <div class="result-btns">
+      <button class="rb rb-primary" onclick="startQuiz()"><i class="fas fa-redo"></i> Jogar Novamente</button>
+      <button class="rb rb-outline" onclick="goHome()"><i class="fas fa-home"></i> Início</button>
+    </div>
+  </div>
+</div>
+<script src="app.js"></script>
+</body>
+</html>

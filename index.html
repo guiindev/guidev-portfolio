@@ -1,0 +1,632 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>GUIDEV | Guilherme Salomone — Desenvolvedor Front-End</title>
+  <meta name="description" content="Portfólio profissional de Guilherme Salomone (GUIDEV) — Desenvolvedor Front-End apaixonado por tecnologia. Rio de Janeiro, RJ." />
+
+  <!-- Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Sora:wght@300;400;500;600;700;800&display=swap" rel="stylesheet" />
+
+  <!-- Icons -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" />
+
+  <!-- CSS -->
+  <link rel="stylesheet" href="css/style.css" />
+</head>
+<body>
+
+  <!-- ===== LOADING SCREEN ===== -->
+  <div id="loading-screen">
+    <div class="loader-content">
+      <div class="loader-logo">
+        <span class="white">GUI</span><span class="blue">DEV</span>
+      </div>
+      <div class="loader-bar">
+        <div class="loader-fill"></div>
+      </div>
+      <p class="loader-text">Carregando...</p>
+    </div>
+  </div>
+
+  <!-- ===== CURSOR ===== -->
+  <div class="cursor"></div>
+  <div class="cursor-follower"></div>
+
+  <!-- ===== NAVBAR ===== -->
+  <nav id="navbar">
+    <div class="nav-container">
+      <a href="#home" class="nav-logo">
+        <span class="white">GUI</span><span class="blue">DEV</span>
+      </a>
+      <ul class="nav-links" id="nav-links">
+        <li><a href="#home" class="nav-link active">Início</a></li>
+        <li><a href="#sobre" class="nav-link">Sobre</a></li>
+        <li><a href="#projetos" class="nav-link">Projetos</a></li>
+        <li><a href="#skills" class="nav-link">Skills</a></li>
+        <li><a href="#certificados" class="nav-link">Certificados</a></li>
+        <li><a href="#contato" class="nav-link">Contato</a></li>
+      </ul>
+      <button class="menu-btn" id="menu-btn" aria-label="Menu">
+        <span></span><span></span><span></span>
+      </button>
+    </div>
+  </nav>
+
+  <!-- ===== HERO ===== -->
+  <section id="home">
+    <div id="particles-js"></div>
+    <div class="hero-container">
+      <div class="hero-left reveal">
+        <p class="hero-greeting">Olá, eu sou</p>
+        <h1 class="hero-name">
+          <span class="white">GUI</span><span class="blue">DEV</span>
+        </h1>
+        <div class="hero-typing">
+          <span id="typing-text"></span><span class="cursor-blink">|</span>
+        </div>
+        <p class="hero-desc">
+          Desenvolvedor apaixonado por tecnologia, criando projetos modernos
+          para evoluir constantemente e conquistar minha primeira oportunidade
+          na área.
+        </p>
+        <div class="hero-buttons">
+          <a href="#projetos" class="btn btn-primary">
+            <i class="fas fa-code"></i> Ver Projetos
+          </a>
+          <a href="https://github.com/Guisalomone" target="_blank" class="btn btn-outline">
+            <i class="fab fa-github"></i> GitHub
+          </a>
+          <a href="https://wa.me/5521995126340?text=Olá%20Guilherme%2C%20vi%20seu%20portfólio%20e%20gostaria%20de%20conversar!" target="_blank" class="btn btn-ghost">
+            <i class="fab fa-whatsapp"></i> WhatsApp
+          </a>
+        </div>
+      </div>
+      <div class="hero-right reveal">
+        <div class="hero-avatar-wrapper">
+          <div class="avatar-glow"></div>
+          <div class="avatar-ring ring-1"></div>
+          <div class="avatar-ring ring-2"></div>
+          <div class="avatar-illustration">
+            <div class="avatar-inner">
+              <i class="fas fa-laptop-code avatar-icon"></i>
+              <div class="floating-badge badge-html">HTML</div>
+              <div class="floating-badge badge-css">CSS</div>
+              <div class="floating-badge badge-js">JS</div>
+              <div class="floating-badge badge-git">Git</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div class="scroll-indicator">
+      <div class="scroll-mouse">
+        <div class="scroll-wheel"></div>
+      </div>
+      <p>Scroll</p>
+    </div>
+  </section>
+
+  <!-- ===== SOBRE ===== -->
+  <section id="sobre">
+    <div class="section-container">
+      <div class="section-header reveal">
+        <p class="section-tag">Quem sou eu</p>
+        <h2 class="section-title">Sobre <span class="blue">Mim</span></h2>
+        <div class="section-line"></div>
+      </div>
+      <div class="sobre-content">
+        <div class="sobre-image reveal">
+          <div class="sobre-img-wrapper">
+            <div class="sobre-img-glow"></div>
+            <div class="sobre-img-placeholder">
+              <i class="fas fa-user-astronaut"></i>
+            </div>
+            <div class="sobre-badge">
+              <span class="badge-dot"></span> Disponível para oportunidades
+            </div>
+          </div>
+        </div>
+        <div class="sobre-text reveal">
+          <h3>Desenvolvedor <span class="blue">Front-End</span></h3>
+          <p>
+            Me chamo <strong>Guilherme Salomone</strong>, sou de
+            <strong>Rio de Janeiro – RJ</strong> e estou em constante
+            evolução, focado em <strong>HTML</strong>, <strong>CSS</strong> e
+            <strong>JavaScript</strong>. Estudo programação todos os dias,
+            desenvolvendo projetos para aprimorar minhas habilidades e
+            construir uma carreira sólida na área de tecnologia.
+          </p>
+          <div class="sobre-stats">
+            <div class="stat-item">
+              <span class="stat-number blue">10+</span>
+              <span class="stat-label">Projetos</span>
+            </div>
+            <div class="stat-item">
+              <span class="stat-number blue">1+</span>
+              <span class="stat-label">Ano estudando</span>
+            </div>
+            <div class="stat-item">
+              <span class="stat-number blue">100%</span>
+              <span class="stat-label">Dedicação</span>
+            </div>
+          </div>
+          <div class="sobre-location">
+            <i class="fas fa-map-marker-alt"></i>
+            <span>Rio de Janeiro – RJ, Brasil</span>
+          </div>
+          <div class="sobre-buttons">
+            <a href="https://wa.me/5521995126340?text=Olá%20Guilherme%2C%20vi%20seu%20portfólio%20e%20gostaria%20de%20conversar!" target="_blank" class="btn btn-primary">
+              <i class="fab fa-whatsapp"></i> Chamar no WhatsApp
+            </a>
+            <a href="#" class="btn btn-outline" download>
+              <i class="fas fa-download"></i> Download CV
+            </a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== SKILLS ===== -->
+  <section id="skills">
+    <div class="section-container">
+      <div class="section-header reveal">
+        <p class="section-tag">Minhas habilidades</p>
+        <h2 class="section-title">Tech <span class="blue">Skills</span></h2>
+        <div class="section-line"></div>
+      </div>
+      <div class="skills-grid">
+
+        <div class="skill-card reveal">
+          <div class="skill-icon html-icon">
+            <i class="fab fa-html5"></i>
+          </div>
+          <h3 class="skill-name">HTML5</h3>
+          <div class="skill-bar-wrapper">
+            <div class="skill-bar" data-width="90">
+              <div class="skill-fill"></div>
+            </div>
+            <span class="skill-percent">90%</span>
+          </div>
+        </div>
+
+        <div class="skill-card reveal">
+          <div class="skill-icon css-icon">
+            <i class="fab fa-css3-alt"></i>
+          </div>
+          <h3 class="skill-name">CSS3</h3>
+          <div class="skill-bar-wrapper">
+            <div class="skill-bar" data-width="85">
+              <div class="skill-fill"></div>
+            </div>
+            <span class="skill-percent">85%</span>
+          </div>
+        </div>
+
+        <div class="skill-card reveal">
+          <div class="skill-icon js-icon">
+            <i class="fab fa-js-square"></i>
+          </div>
+          <h3 class="skill-name">JavaScript</h3>
+          <div class="skill-bar-wrapper">
+            <div class="skill-bar" data-width="75">
+              <div class="skill-fill"></div>
+            </div>
+            <span class="skill-percent">75%</span>
+          </div>
+        </div>
+
+        <div class="skill-card reveal">
+          <div class="skill-icon python-icon">
+            <i class="fab fa-python"></i>
+          </div>
+          <h3 class="skill-name">Python</h3>
+          <div class="skill-bar-wrapper">
+            <div class="skill-bar" data-width="65">
+              <div class="skill-fill"></div>
+            </div>
+            <span class="skill-percent">65%</span>
+          </div>
+        </div>
+
+        <div class="skill-card reveal">
+          <div class="skill-icon sql-icon">
+            <i class="fas fa-database"></i>
+          </div>
+          <h3 class="skill-name">SQL</h3>
+          <div class="skill-bar-wrapper">
+            <div class="skill-bar" data-width="60">
+              <div class="skill-fill"></div>
+            </div>
+            <span class="skill-percent">60%</span>
+          </div>
+        </div>
+
+        <div class="skill-card reveal">
+          <div class="skill-icon git-icon">
+            <i class="fab fa-git-alt"></i>
+          </div>
+          <h3 class="skill-name">Git</h3>
+          <div class="skill-bar-wrapper">
+            <div class="skill-bar" data-width="70">
+              <div class="skill-fill"></div>
+            </div>
+            <span class="skill-percent">70%</span>
+          </div>
+        </div>
+
+        <div class="skill-card reveal">
+          <div class="skill-icon github-icon">
+            <i class="fab fa-github"></i>
+          </div>
+          <h3 class="skill-name">GitHub</h3>
+          <div class="skill-bar-wrapper">
+            <div class="skill-bar" data-width="72">
+              <div class="skill-fill"></div>
+            </div>
+            <span class="skill-percent">72%</span>
+          </div>
+        </div>
+
+        <div class="skill-card reveal">
+          <div class="skill-icon logic-icon">
+            <i class="fas fa-brain"></i>
+          </div>
+          <h3 class="skill-name">Lógica de Prog.</h3>
+          <div class="skill-bar-wrapper">
+            <div class="skill-bar" data-width="80">
+              <div class="skill-fill"></div>
+            </div>
+            <span class="skill-percent">80%</span>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== PROJETOS ===== -->
+  <section id="projetos">
+    <div class="section-container">
+      <div class="section-header reveal">
+        <p class="section-tag">O que eu construí</p>
+        <h2 class="section-title">Meus <span class="blue">Projetos</span></h2>
+        <div class="section-line"></div>
+      </div>
+      <div class="projects-grid">
+
+        <div class="project-card reveal">
+          <div class="project-image">
+            <div class="project-img-placeholder calc">
+              <i class="fas fa-calculator"></i>
+            </div>
+            <div class="project-overlay">
+              <a href="projects/calculadora/index.html" class="overlay-btn"><i class="fas fa-eye"></i> Ver Projeto</a>
+              <a href="https://github.com/Guisalomone" class="overlay-btn" target="_blank"><i class="fab fa-github"></i> GitHub</a>
+            </div>
+          </div>
+          <div class="project-info">
+            <h3 class="project-name">Calculadora</h3>
+            <p class="project-desc">Calculadora com operações completas, suporte a teclado, histórico de expressões e design dark premium.</p>
+            <div class="project-techs">
+              <span class="tech-tag">HTML</span>
+              <span class="tech-tag">CSS</span>
+              <span class="tech-tag">JavaScript</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="project-card reveal">
+          <div class="project-image">
+            <div class="project-img-placeholder todo">
+              <i class="fas fa-tasks"></i>
+            </div>
+            <div class="project-overlay">
+              <a href="projects/lista-tarefas/index.html" class="overlay-btn"><i class="fas fa-eye"></i> Ver Projeto</a>
+              <a href="https://github.com/Guisalomone" class="overlay-btn" target="_blank"><i class="fab fa-github"></i> GitHub</a>
+            </div>
+          </div>
+          <div class="project-info">
+            <h3 class="project-name">Lista de Tarefas</h3>
+            <p class="project-desc">To-do list com filtros, contador de progresso, animações e dados persistidos no localStorage.</p>
+            <div class="project-techs">
+              <span class="tech-tag">HTML</span>
+              <span class="tech-tag">CSS</span>
+              <span class="tech-tag">JavaScript</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="project-card reveal">
+          <div class="project-image">
+            <div class="project-img-placeholder landing">
+              <i class="fas fa-globe"></i>
+            </div>
+            <div class="project-overlay">
+              <a href="projects/landing-page/index.html" class="overlay-btn"><i class="fas fa-eye"></i> Ver Projeto</a>
+              <a href="https://github.com/Guisalomone" class="overlay-btn" target="_blank"><i class="fab fa-github"></i> GitHub</a>
+            </div>
+          </div>
+          <div class="project-info">
+            <h3 class="project-name">Landing Page</h3>
+            <p class="project-desc">Landing page moderna de produto tech com navbar, hero, cards de features, CTA e footer responsivo.</p>
+            <div class="project-techs">
+              <span class="tech-tag">HTML</span>
+              <span class="tech-tag">CSS</span>
+              <span class="tech-tag">JavaScript</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="project-card reveal">
+          <div class="project-image">
+            <div class="project-img-placeholder clock">
+              <i class="fas fa-clock"></i>
+            </div>
+            <div class="project-overlay">
+              <a href="projects/relogio-digital/index.html" class="overlay-btn"><i class="fas fa-eye"></i> Ver Projeto</a>
+              <a href="https://github.com/Guisalomone" class="overlay-btn" target="_blank"><i class="fab fa-github"></i> GitHub</a>
+            </div>
+          </div>
+          <div class="project-info">
+            <h3 class="project-name">Relógio Digital</h3>
+            <p class="project-desc">Relógio em tempo real com milissegundos, barra de progresso, alarme funcional e modo claro/escuro.</p>
+            <div class="project-techs">
+              <span class="tech-tag">HTML</span>
+              <span class="tech-tag">CSS</span>
+              <span class="tech-tag">JavaScript</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="project-card reveal">
+          <div class="project-image">
+            <div class="project-img-placeholder currency">
+              <i class="fas fa-dollar-sign"></i>
+            </div>
+            <div class="project-overlay">
+              <a href="projects/conversor-moedas/index.html" class="overlay-btn"><i class="fas fa-eye"></i> Ver Projeto</a>
+              <a href="https://github.com/Guisalomone" class="overlay-btn" target="_blank"><i class="fab fa-github"></i> GitHub</a>
+            </div>
+          </div>
+          <div class="project-info">
+            <h3 class="project-name">Conversor de Moedas</h3>
+            <p class="project-desc">Conversor com 16 moedas, API de câmbio em tempo real, histórico de conversões e swap de moedas.</p>
+            <div class="project-techs">
+              <span class="tech-tag">HTML</span>
+              <span class="tech-tag">CSS</span>
+              <span class="tech-tag">API REST</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="project-card reveal">
+          <div class="project-image">
+            <div class="project-img-placeholder spotify">
+              <i class="fab fa-spotify"></i>
+            </div>
+            <div class="project-overlay">
+              <a href="projects/clone-spotify/index.html" class="overlay-btn"><i class="fas fa-eye"></i> Ver Projeto</a>
+              <a href="https://github.com/Guisalomone" class="overlay-btn" target="_blank"><i class="fab fa-github"></i> GitHub</a>
+            </div>
+          </div>
+          <div class="project-info">
+            <h3 class="project-name">Clone Spotify</h3>
+            <p class="project-desc">Interface fiel ao Spotify com player funcional, playlists, controles play/pause/skip e barra de progresso.</p>
+            <div class="project-techs">
+              <span class="tech-tag">HTML</span>
+              <span class="tech-tag">CSS</span>
+              <span class="tech-tag">JavaScript</span>
+            </div>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== CERTIFICADOS ===== -->
+  <section id="certificados">
+    <div class="section-container">
+      <div class="section-header reveal">
+        <p class="section-tag">Minhas conquistas</p>
+        <h2 class="section-title">Certi<span class="blue">ficados</span></h2>
+        <div class="section-line"></div>
+      </div>
+      <div class="certs-grid">
+
+        <div class="cert-card reveal">
+          <div class="cert-icon cert-icon-harvard">
+            <i class="fas fa-university"></i>
+          </div>
+          <div class="cert-info">
+            <span class="cert-badge cert-progress">Em conclusão</span>
+            <h3>CS50: Introduction to Computer Science</h3>
+            <p class="cert-institution"><i class="fas fa-graduation-cap"></i> Universidade de Harvard</p>
+            <p class="cert-desc">Lógica de programação, algoritmos, estruturas de dados, C, Python e SQL.</p>
+          </div>
+          <div class="cert-glow"></div>
+        </div>
+
+        <div class="cert-card reveal">
+          <div class="cert-icon cert-icon-ifmg">
+            <i class="fab fa-python"></i>
+          </div>
+          <div class="cert-info">
+            <span class="cert-badge cert-done">Concluído</span>
+            <h3>Python Básico</h3>
+            <p class="cert-institution"><i class="fas fa-graduation-cap"></i> IFMG — Instituto Federal de Minas Gerais</p>
+            <p class="cert-desc">Curso de Formação Continuada — 40 horas.</p>
+          </div>
+          <div class="cert-glow"></div>
+        </div>
+
+        <div class="cert-card reveal">
+          <div class="cert-icon cert-icon-ifrs">
+            <i class="fas fa-database"></i>
+          </div>
+          <div class="cert-info">
+            <span class="cert-badge cert-progress">Em andamento</span>
+            <h3>Banco de Dados 1: Fundamentos</h3>
+            <p class="cert-institution"><i class="fas fa-graduation-cap"></i> IFRS — Instituto Federal do Rio Grande do Sul</p>
+            <p class="cert-desc">Turma 2026B — Modelagem relacional e normalização.</p>
+          </div>
+          <div class="cert-glow"></div>
+        </div>
+
+        <div class="cert-card reveal">
+          <div class="cert-icon cert-icon-bradesco">
+            <i class="fas fa-laptop"></i>
+          </div>
+          <div class="cert-info">
+            <span class="cert-badge cert-done">Concluído</span>
+            <h3>Fundamentos de TI: Hardware e Software</h3>
+            <p class="cert-institution"><i class="fas fa-graduation-cap"></i> Fundação Bradesco — Escola Virtual</p>
+            <p class="cert-desc">7 horas — Conceitos essenciais de informática.</p>
+          </div>
+          <div class="cert-glow"></div>
+        </div>
+
+        <div class="cert-card reveal">
+          <div class="cert-icon cert-icon-bradesco">
+            <i class="fas fa-code"></i>
+          </div>
+          <div class="cert-info">
+            <span class="cert-badge cert-done">Concluído</span>
+            <h3>Crie um Site com HTML, CSS e JavaScript</h3>
+            <p class="cert-institution"><i class="fas fa-graduation-cap"></i> Fundação Bradesco — Escola Virtual</p>
+            <p class="cert-desc">2 horas — Desenvolvimento web na prática.</p>
+          </div>
+          <div class="cert-glow"></div>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== GITHUB STATS ===== -->
+  <section id="github-stats">
+    <div class="section-container">
+      <div class="section-header reveal">
+        <p class="section-tag">Minha atividade</p>
+        <h2 class="section-title">GitHub <span class="blue">Stats</span></h2>
+        <div class="section-line"></div>
+      </div>
+      <div class="github-grid">
+        <div class="github-card reveal">
+          <img
+            src="https://github-readme-stats.vercel.app/api?username=Guisalomone&show_icons=true&theme=tokyonight&hide_border=true&bg_color=0F172A&title_color=3B82F6&icon_color=60A5FA&text_color=94A3B8"
+            alt="GitHub Stats de Guilherme Salomone"
+            class="github-img"
+            onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';"
+          />
+          <div class="github-placeholder" style="display:none">
+            <i class="fab fa-github"></i>
+            <p>GitHub Stats</p>
+            <span>@Guisalomone</span>
+          </div>
+        </div>
+        <div class="github-card reveal">
+          <img
+            src="https://github-readme-stats.vercel.app/api/top-langs/?username=Guisalomone&layout=compact&theme=tokyonight&hide_border=true&bg_color=0F172A&title_color=3B82F6&text_color=94A3B8"
+            alt="Top Languages"
+            class="github-img"
+            onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';"
+          />
+          <div class="github-placeholder" style="display:none">
+            <i class="fas fa-code"></i>
+            <p>Top Languages</p>
+            <span>@Guisalomone</span>
+          </div>
+        </div>
+        <div class="github-card github-streak reveal">
+          <img
+            src="https://github-readme-streak-stats.herokuapp.com/?user=Guisalomone&theme=tokyonight&hide_border=true&background=0F172A&stroke=3B82F6&ring=60A5FA&fire=3B82F6&currStreakLabel=60A5FA&sideLabels=94A3B8&dates=94A3B8&sideNums=FFFFFF&currStreakNum=FFFFFF"
+            alt="GitHub Streak"
+            class="github-img"
+            onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';"
+          />
+          <div class="github-placeholder" style="display:none">
+            <i class="fas fa-fire"></i>
+            <p>GitHub Streak</p>
+            <span>@Guisalomone</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== CONTATO ===== -->
+  <section id="contato">
+    <div class="section-container">
+      <div class="section-header reveal">
+        <p class="section-tag">Bora conversar</p>
+        <h2 class="section-title">Entre em <span class="blue">Contato</span></h2>
+        <div class="section-line"></div>
+      </div>
+      <div class="contact-grid">
+        <a href="https://github.com/Guisalomone" target="_blank" class="contact-card reveal">
+          <div class="contact-icon github-c">
+            <i class="fab fa-github"></i>
+          </div>
+          <h3>GitHub</h3>
+          <p>@Guisalomone</p>
+          <span class="contact-arrow"><i class="fas fa-arrow-right"></i></span>
+        </a>
+        <a href="https://www.linkedin.com/in/guilherme-salomone/" target="_blank" class="contact-card reveal">
+          <div class="contact-icon linkedin-c">
+            <i class="fab fa-linkedin-in"></i>
+          </div>
+          <h3>LinkedIn</h3>
+          <p>Guilherme Salomone</p>
+          <span class="contact-arrow"><i class="fas fa-arrow-right"></i></span>
+        </a>
+        <a href="mailto:guisalomone725@gmail.com" class="contact-card reveal">
+          <div class="contact-icon email-c">
+            <i class="fas fa-envelope"></i>
+          </div>
+          <h3>E-mail</h3>
+          <p>guisalomone725@gmail.com</p>
+          <span class="contact-arrow"><i class="fas fa-arrow-right"></i></span>
+        </a>
+        <a href="https://wa.me/5521995126340?text=Olá%20Guilherme%2C%20vi%20seu%20portfólio%20e%20gostaria%20de%20conversar!" target="_blank" class="contact-card reveal">
+          <div class="contact-icon whatsapp-c">
+            <i class="fab fa-whatsapp"></i>
+          </div>
+          <h3>WhatsApp</h3>
+          <p>+55 21 9951-2634</p>
+          <span class="contact-arrow"><i class="fas fa-arrow-right"></i></span>
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== FOOTER ===== -->
+  <footer id="footer">
+    <div class="footer-container">
+      <a href="#home" class="footer-logo">
+        <span class="white">GUI</span><span class="blue">DEV</span>
+      </a>
+      <p class="footer-text">
+        Feito com <i class="fas fa-heart" style="color:#3B82F6"></i> e muito &#9749; por
+        <span class="white">GUI</span><span class="blue">DEV</span>
+      </p>
+      <p class="footer-copy">&copy; 2026 GUIDEV. Todos os direitos reservados.</p>
+    </div>
+  </footer>
+
+  <!-- ===== BACK TO TOP ===== -->
+  <button id="back-to-top" aria-label="Voltar ao topo">
+    <i class="fas fa-chevron-up"></i>
+  </button>
+
+  <!-- Particles.js -->
+  <script src="https://cdn.jsdelivr.net/npm/particles.js@2.0.0/particles.min.js"></script>
+  <!-- JS -->
+  <script src="js/main.js"></script>
+</body>
+</html>

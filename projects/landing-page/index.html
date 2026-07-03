@@ -1,0 +1,149 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width,initial-scale=1.0"/>
+<title>NexTech — Landing Page | GUIDEV</title>
+<link href="https://fonts.googleapis.com/css2?family=Sora:wght@300;400;600;700;800&display=swap" rel="stylesheet"/>
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css"/>
+<style>
+*,*::before,*::after{margin:0;padding:0;box-sizing:border-box}
+:root{--blue:#3B82F6;--blue-l:#60A5FA;--bg:#0F172A;--bg2:#111827}
+html{scroll-behavior:smooth}
+body{font-family:'Sora',sans-serif;background:var(--bg);color:#fff;overflow-x:hidden}
+.back{position:fixed;top:1rem;left:1rem;display:inline-flex;align-items:center;gap:.4rem;color:#94A3B8;font-size:.78rem;text-decoration:none;background:rgba(15,23,42,.9);border:1px solid rgba(59,130,246,.25);padding:.4rem .8rem;border-radius:8px;z-index:100;backdrop-filter:blur(10px);transition:all .2s}
+.back:hover{color:#fff;border-color:var(--blue)}
+/* NAV */
+nav{position:fixed;top:0;left:0;right:0;z-index:50;display:flex;align-items:center;justify-content:space-between;padding:1rem 3rem;background:rgba(15,23,42,.8);backdrop-filter:blur(16px);border-bottom:1px solid rgba(59,130,246,.08)}
+.logo{font-size:1.3rem;font-weight:800;color:var(--blue)}
+.nav-links{display:flex;gap:2rem;list-style:none}
+.nav-links a{color:#94A3B8;text-decoration:none;font-size:.85rem;font-weight:500;transition:color .2s}
+.nav-links a:hover{color:#fff}
+.nav-cta{background:var(--blue);color:#fff;border:none;border-radius:8px;padding:.55rem 1.2rem;font-family:'Sora',sans-serif;font-size:.85rem;font-weight:600;cursor:pointer;transition:all .2s}
+.nav-cta:hover{background:var(--blue-l)}
+/* HERO */
+#hero{min-height:100vh;display:flex;align-items:center;justify-content:center;text-align:center;padding:6rem 1.5rem 3rem;position:relative;overflow:hidden}
+.hero-bg{position:absolute;inset:0;background:radial-gradient(ellipse 80% 60% at 50% 20%,rgba(59,130,246,.12),transparent)}
+.badge{display:inline-flex;align-items:center;gap:.5rem;background:rgba(59,130,246,.1);border:1px solid rgba(59,130,246,.25);border-radius:99px;padding:.35rem 1rem;font-size:.75rem;font-weight:600;color:var(--blue-l);margin-bottom:1.5rem}
+.badge-dot{width:6px;height:6px;background:#4ade80;border-radius:50%;animation:blink 1.5s ease-in-out infinite}
+@keyframes blink{0%,100%{opacity:1}50%{opacity:.3}}
+h1{font-size:clamp(2.2rem,6vw,4.5rem);font-weight:800;line-height:1.1;margin-bottom:1.5rem}
+h1 .accent{color:var(--blue)}
+.hero-sub{color:#94A3B8;font-size:1.05rem;max-width:540px;margin:0 auto 2.5rem;line-height:1.7}
+.btn-group{display:flex;gap:1rem;justify-content:center;flex-wrap:wrap}
+.btn-p{background:var(--blue);color:#fff;border:none;border-radius:10px;padding:.8rem 1.8rem;font-family:'Sora',sans-serif;font-size:.9rem;font-weight:700;cursor:pointer;box-shadow:0 6px 24px rgba(59,130,246,.35);transition:all .2s}
+.btn-p:hover{background:var(--blue-l);transform:translateY(-2px)}
+.btn-s{background:transparent;color:#fff;border:2px solid rgba(255,255,255,.15);border-radius:10px;padding:.8rem 1.8rem;font-family:'Sora',sans-serif;font-size:.9rem;font-weight:600;cursor:pointer;transition:all .2s}
+.btn-s:hover{border-color:var(--blue);color:var(--blue-l);transform:translateY(-2px)}
+.hero-nums{display:flex;gap:3rem;justify-content:center;margin-top:4rem;padding-top:3rem;border-top:1px solid rgba(255,255,255,.06)}
+.hnum strong{display:block;font-size:2rem;font-weight:800;color:var(--blue)}
+.hnum span{font-size:.8rem;color:#64748B}
+/* FEATURES */
+#features{padding:6rem 1.5rem;background:var(--bg2)}
+.section-h{text-align:center;margin-bottom:4rem}
+.section-tag{font-size:.75rem;font-weight:700;color:var(--blue);letter-spacing:3px;text-transform:uppercase;margin-bottom:.8rem;display:block}
+.section-h h2{font-size:2.2rem;font-weight:800}
+.section-h p{color:#94A3B8;margin-top:.8rem;font-size:.92rem}
+.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:1.5rem;max-width:1000px;margin:0 auto}
+.card{background:var(--bg);border:1px solid rgba(59,130,246,.1);border-radius:16px;padding:2rem;transition:all .25s}
+.card:hover{border-color:var(--blue);transform:translateY(-6px);box-shadow:0 20px 40px rgba(0,0,0,.3)}
+.card-icon{width:54px;height:54px;background:rgba(59,130,246,.1);border-radius:12px;display:flex;align-items:center;justify-content:center;font-size:1.4rem;color:var(--blue);margin-bottom:1.2rem}
+.card h3{font-size:1rem;font-weight:700;margin-bottom:.6rem}
+.card p{color:#64748B;font-size:.85rem;line-height:1.6}
+/* CTA */
+#cta{padding:6rem 1.5rem;text-align:center;background:var(--bg)}
+.cta-box{max-width:620px;margin:0 auto;background:linear-gradient(135deg,rgba(59,130,246,.08),rgba(96,165,250,.04));border:1px solid rgba(59,130,246,.2);border-radius:20px;padding:3.5rem 2rem}
+.cta-box h2{font-size:2rem;font-weight:800;margin-bottom:1rem}
+.cta-box p{color:#94A3B8;margin-bottom:2rem;font-size:.92rem;line-height:1.6}
+/* FOOTER */
+footer{background:var(--bg2);border-top:1px solid rgba(59,130,246,.08);padding:2rem;text-align:center;color:#475569;font-size:.8rem}
+footer strong{color:var(--blue)}
+@media(max-width:600px){nav{padding:1rem 1.5rem}.nav-links{display:none}.hero-nums{gap:1.5rem}}
+</style>
+</head>
+<body>
+<a href="../../index.html#projetos" class="back"><i class="fas fa-arrow-left"></i> Portfólio</a>
+<nav>
+  <div class="logo">NexTech</div>
+  <ul class="nav-links">
+    <li><a href="#hero">Início</a></li>
+    <li><a href="#features">Recursos</a></li>
+    <li><a href="#cta">Contato</a></li>
+  </ul>
+  <button class="nav-cta">Começar grátis</button>
+</nav>
+
+<section id="hero">
+  <div class="hero-bg"></div>
+  <div>
+    <div class="badge"><span class="badge-dot"></span> Novo — Versão 2.0 disponível</div>
+    <h1>Tecnologia que<br/><span class="accent">transforma</span> negócios</h1>
+    <p class="hero-sub">Plataforma completa para impulsionar sua empresa com soluções digitais modernas, escaláveis e seguras.</p>
+    <div class="btn-group">
+      <button class="btn-p"><i class="fas fa-rocket"></i> Começar grátis</button>
+      <button class="btn-s"><i class="fas fa-play-circle"></i> Ver demo</button>
+    </div>
+    <div class="hero-nums">
+      <div class="hnum"><strong>10K+</strong><span>Clientes</span></div>
+      <div class="hnum"><strong>99.9%</strong><span>Uptime</span></div>
+      <div class="hnum"><strong>150+</strong><span>Países</span></div>
+    </div>
+  </div>
+</section>
+
+<section id="features">
+  <div class="section-h">
+    <span class="section-tag">Recursos</span>
+    <h2>Por que escolher a <span style="color:#3B82F6">NexTech</span>?</h2>
+    <p>Tudo que sua empresa precisa em um único lugar</p>
+  </div>
+  <div class="cards">
+    <div class="card">
+      <div class="card-icon"><i class="fas fa-bolt"></i></div>
+      <h3>Ultra rápido</h3>
+      <p>Performance otimizada para entregar a melhor experiência aos seus usuários em qualquer dispositivo.</p>
+    </div>
+    <div class="card">
+      <div class="card-icon"><i class="fas fa-shield-alt"></i></div>
+      <h3>100% Seguro</h3>
+      <p>Criptografia de ponta a ponta e infraestrutura de segurança enterprise para proteger seus dados.</p>
+    </div>
+    <div class="card">
+      <div class="card-icon"><i class="fas fa-chart-line"></i></div>
+      <h3>Analytics em tempo real</h3>
+      <p>Dashboards inteligentes com insights precisos para tomar as melhores decisões para seu negócio.</p>
+    </div>
+    <div class="card">
+      <div class="card-icon"><i class="fas fa-plug"></i></div>
+      <h3>Fácil integração</h3>
+      <p>API robusta e documentada para integrar com qualquer sistema ou ferramenta que você já usa.</p>
+    </div>
+    <div class="card">
+      <div class="card-icon"><i class="fas fa-headset"></i></div>
+      <h3>Suporte 24/7</h3>
+      <p>Time de especialistas disponível a qualquer hora para garantir o sucesso do seu projeto.</p>
+    </div>
+    <div class="card">
+      <div class="card-icon"><i class="fas fa-mobile-alt"></i></div>
+      <h3>Mobile first</h3>
+      <p>Design responsivo e apps nativos para iOS e Android, levando sua solução a qualquer lugar.</p>
+    </div>
+  </div>
+</section>
+
+<section id="cta">
+  <div class="cta-box">
+    <h2>Pronto para <span style="color:#3B82F6">começar</span>?</h2>
+    <p>Junte-se a mais de 10.000 empresas que já transformaram seus negócios com a NexTech. Experimente grátis por 14 dias.</p>
+    <div class="btn-group">
+      <button class="btn-p"><i class="fas fa-rocket"></i> Começar grátis</button>
+      <button class="btn-s">Falar com vendas</button>
+    </div>
+  </div>
+</section>
+
+<footer>
+  Desenvolvido por <strong>GUIDEV</strong> — Guilherme Salomone &nbsp;|&nbsp; Projeto de portfólio
+</footer>
+</body>
+</html>

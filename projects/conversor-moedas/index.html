@@ -1,0 +1,193 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width,initial-scale=1.0"/>
+<title>Conversor de Moedas | GUIDEV</title>
+<link href="https://fonts.googleapis.com/css2?family=Sora:wght@300;400;600;700;800&display=swap" rel="stylesheet"/>
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css"/>
+<style>
+*,*::before,*::after{margin:0;padding:0;box-sizing:border-box}
+body{min-height:100vh;background:#0F172A;font-family:'Sora',sans-serif;color:#fff;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:1.5rem}
+.back{position:fixed;top:1rem;left:1rem;display:inline-flex;align-items:center;gap:.4rem;color:#94A3B8;font-size:.78rem;text-decoration:none;background:rgba(15,23,42,.8);border:1px solid rgba(59,130,246,.2);padding:.4rem .8rem;border-radius:8px;transition:all .2s;z-index:10}
+.back:hover{color:#fff;border-color:#3B82F6}
+.card{background:#111827;border:1px solid rgba(59,130,246,.15);border-radius:24px;padding:2.5rem;width:100%;max-width:480px;box-shadow:0 24px 60px rgba(0,0,0,.4)}
+.header{text-align:center;margin-bottom:2rem}
+.header h1{font-size:1.5rem;font-weight:800}
+.header h1 span{color:#3B82F6}
+.header p{color:#94A3B8;font-size:.82rem;margin-top:.3rem}
+.field{margin-bottom:1.2rem}
+label{display:block;font-size:.78rem;font-weight:600;color:#94A3B8;margin-bottom:.5rem;letter-spacing:.5px;text-transform:uppercase}
+.input-wrap{position:relative}
+.input-wrap .flag{position:absolute;left:1rem;top:50%;transform:translateY(-50%);font-size:1.2rem}
+input[type=number]{width:100%;background:#0F172A;border:1px solid rgba(59,130,246,.2);border-radius:10px;padding:.9rem 1rem .9rem 3rem;color:#fff;font-family:'Sora',sans-serif;font-size:1.1rem;font-weight:700;outline:none;transition:border .2s;-moz-appearance:textfield}
+input[type=number]::-webkit-outer-spin-button,input[type=number]::-webkit-inner-spin-button{-webkit-appearance:none}
+input[type=number]:focus{border-color:#3B82F6}
+select{width:100%;background:#0F172A;border:1px solid rgba(59,130,246,.2);border-radius:10px;padding:.75rem 1rem;color:#fff;font-family:'Sora',sans-serif;font-size:.9rem;outline:none;cursor:pointer;transition:border .2s}
+select:focus{border-color:#3B82F6}
+select option{background:#111827}
+.swap{display:flex;justify-content:center;margin:.8rem 0}
+.swap button{width:42px;height:42px;background:rgba(59,130,246,.12);border:1px solid rgba(59,130,246,.25);border-radius:50%;color:#60A5FA;font-size:1rem;cursor:pointer;transition:all .25s;display:flex;align-items:center;justify-content:center}
+.swap button:hover{background:rgba(59,130,246,.3);transform:rotate(180deg)}
+.convert-btn{width:100%;padding:.9rem;background:#3B82F6;border:none;border-radius:12px;color:#fff;font-family:'Sora',sans-serif;font-size:1rem;font-weight:700;cursor:pointer;transition:all .2s;box-shadow:0 4px 20px rgba(59,130,246,.35);margin-top:.5rem}
+.convert-btn:hover{background:#60A5FA;transform:translateY(-2px)}
+.convert-btn:disabled{opacity:.5;cursor:not-allowed;transform:none}
+.result-box{margin-top:1.5rem;background:#0F172A;border:1px solid rgba(59,130,246,.15);border-radius:14px;padding:1.5rem;text-align:center;display:none}
+.result-box.show{display:block;animation:fadeIn .3s ease}
+@keyframes fadeIn{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:translateY(0)}}
+.result-label{font-size:.75rem;color:#94A3B8;font-weight:600;letter-spacing:1px;text-transform:uppercase;margin-bottom:.5rem}
+.result-value{font-size:2.2rem;font-weight:800;color:#3B82F6}
+.result-rate{font-size:.78rem;color:#64748B;margin-top:.5rem}
+.result-time{font-size:.72rem;color:#475569;margin-top:.3rem}
+.history{margin-top:1.5rem}
+.history h3{font-size:.78rem;color:#64748B;font-weight:600;text-transform:uppercase;letter-spacing:1px;margin-bottom:.8rem}
+.hist-list{display:flex;flex-direction:column;gap:.4rem;max-height:130px;overflow-y:auto}
+.hist-item{background:#0F172A;border-radius:8px;padding:.55rem .9rem;font-size:.8rem;color:#94A3B8;display:flex;justify-content:space-between}
+.hist-item .amt{color:#fff;font-weight:600}
+.loading{display:none;text-align:center;padding:1rem;color:#94A3B8;font-size:.85rem}
+.loading.show{display:block}
+.error{display:none;text-align:center;padding:.8rem;color:#f87171;font-size:.82rem;background:rgba(239,68,68,.08);border-radius:8px;border:1px solid rgba(239,68,68,.2);margin-top:.8rem}
+.error.show{display:block}
+</style>
+</head>
+<body>
+<a href="../../index.html#projetos" class="back"><i class="fas fa-arrow-left"></i> Portfólio</a>
+<div class="card">
+  <div class="header">
+    <h1>Conversor de <span>Moedas</span></h1>
+    <p>Taxas de câmbio em tempo real</p>
+  </div>
+  <div class="field">
+    <label>Valor</label>
+    <div class="input-wrap">
+      <span class="flag" id="from-flag">💵</span>
+      <input type="number" id="amount" value="1" min="0" step="any"/>
+    </div>
+  </div>
+  <div class="field">
+    <label>De</label>
+    <select id="from" onchange="updateFlag('from','from-flag')"></select>
+  </div>
+  <div class="swap"><button onclick="swapCoins()" title="Inverter"><i class="fas fa-arrows-alt-v"></i></button></div>
+  <div class="field">
+    <label>Para</label>
+    <select id="to" onchange="updateFlag('to','to-flag')"></select>
+  </div>
+  <div class="field">
+    <label>Resultado em</label>
+    <div class="input-wrap" style="display:flex;align-items:center;padding-left:1rem;gap:.5rem">
+      <span id="to-flag" style="font-size:1.2rem">🇧🇷</span>
+      <span id="to-currency-name" style="color:#94A3B8;font-size:.88rem">BRL</span>
+    </div>
+  </div>
+  <button class="convert-btn" id="conv-btn" onclick="convert()"><i class="fas fa-exchange-alt"></i> Converter</button>
+  <div class="loading" id="loading"><i class="fas fa-spinner fa-spin"></i> Buscando cotação...</div>
+  <div class="error" id="error"></div>
+  <div class="result-box" id="result">
+    <div class="result-label">Resultado</div>
+    <div class="result-value" id="res-value">—</div>
+    <div class="result-rate" id="res-rate"></div>
+    <div class="result-time" id="res-time"></div>
+  </div>
+  <div class="history" id="hist-wrap" style="display:none">
+    <h3><i class="fas fa-history"></i> Histórico</h3>
+    <div class="hist-list" id="hist-list"></div>
+  </div>
+</div>
+<script>
+const currencies=[
+  {code:'USD',name:'Dólar Americano',flag:'🇺🇸'},
+  {code:'BRL',name:'Real Brasileiro',flag:'🇧🇷'},
+  {code:'EUR',name:'Euro',flag:'🇪🇺'},
+  {code:'GBP',name:'Libra Esterlina',flag:'🇬🇧'},
+  {code:'JPY',name:'Iene Japonês',flag:'🇯🇵'},
+  {code:'CAD',name:'Dólar Canadense',flag:'🇨🇦'},
+  {code:'AUD',name:'Dólar Australiano',flag:'🇦🇺'},
+  {code:'CHF',name:'Franco Suíço',flag:'🇨🇭'},
+  {code:'CNY',name:'Yuan Chinês',flag:'🇨🇳'},
+  {code:'MXN',name:'Peso Mexicano',flag:'🇲🇽'},
+  {code:'ARS',name:'Peso Argentino',flag:'🇦🇷'},
+  {code:'CLP',name:'Peso Chileno',flag:'🇨🇱'},
+  {code:'PEN',name:'Sol Peruano',flag:'🇵🇪'},
+  {code:'COP',name:'Peso Colombiano',flag:'🇨🇴'},
+  {code:'KRW',name:'Won Sul-Coreano',flag:'🇰🇷'},
+  {code:'INR',name:'Rúpia Indiana',flag:'🇮🇳'},
+];
+let history=[];
+function populateSelects(){
+  ['from','to'].forEach(id=>{
+    const sel=document.getElementById(id);
+    currencies.forEach(c=>{
+      const o=document.createElement('option');
+      o.value=c.code;
+      o.textContent=c.flag+' '+c.code+' — '+c.name;
+      sel.appendChild(o);
+    });
+  });
+  document.getElementById('from').value='USD';
+  document.getElementById('to').value='BRL';
+  updateFlag('from','from-flag');
+  updateFlag('to','to-flag');
+}
+function updateFlag(selId,flagId){
+  const code=document.getElementById(selId).value;
+  const cur=currencies.find(c=>c.code===code);
+  document.getElementById(flagId).textContent=cur?cur.flag:'🏳';
+  if(selId==='to'){
+    document.getElementById('to-currency-name').textContent=code;
+  }
+}
+async function convert(){
+  const amount=parseFloat(document.getElementById('amount').value);
+  const from=document.getElementById('from').value;
+  const to=document.getElementById('to').value;
+  if(isNaN(amount)||amount<=0){showError('Digite um valor válido.');return}
+  const btn=document.getElementById('conv-btn');
+  const loading=document.getElementById('loading');
+  const errEl=document.getElementById('error');
+  btn.disabled=true;
+  loading.classList.add('show');
+  errEl.classList.remove('show');
+  document.getElementById('result').classList.remove('show');
+  try{
+    const res=await fetch(`https://api.exchangerate-api.com/v4/latest/${from}`);
+    if(!res.ok)throw new Error('Serviço indisponível');
+    const data=await res.json();
+    const rate=data.rates[to];
+    if(!rate)throw new Error('Moeda não suportada');
+    const converted=(amount*rate).toFixed(2);
+    const symbol=to==='BRL'?'R$':to==='USD'?'$':to==='EUR'?'€':to==='GBP'?'£':'';
+    document.getElementById('res-value').textContent=symbol+' '+Number(converted).toLocaleString('pt-BR',{minimumFractionDigits:2});
+    document.getElementById('res-rate').textContent=`1 ${from} = ${rate.toFixed(4)} ${to}`;
+    document.getElementById('res-time').textContent='Atualizado: '+new Date().toLocaleTimeString('pt-BR');
+    document.getElementById('result').classList.add('show');
+    history.unshift({from:`${amount} ${from}`,to:`${converted} ${to}`,time:new Date().toLocaleTimeString('pt-BR')});
+    if(history.length>8)history.pop();
+    renderHistory();
+  }catch(e){showError('Erro: '+e.message+'. Verifique sua conexão.')}
+  finally{btn.disabled=false;loading.classList.remove('show')}
+}
+function showError(msg){
+  const e=document.getElementById('error');
+  e.textContent=msg;e.classList.add('show');
+}
+function renderHistory(){
+  if(!history.length)return;
+  document.getElementById('hist-wrap').style.display='block';
+  document.getElementById('hist-list').innerHTML=history.map(h=>
+    `<div class="hist-item"><span>${h.from} → <span class="amt">${h.to}</span></span><span>${h.time}</span></div>`
+  ).join('');
+}
+function swapCoins(){
+  const f=document.getElementById('from').value;
+  const t=document.getElementById('to').value;
+  document.getElementById('from').value=t;
+  document.getElementById('to').value=f;
+  updateFlag('from','from-flag');
+  updateFlag('to','to-flag');
+}
+document.getElementById('amount').addEventListener('keydown',e=>{if(e.key==='Enter')convert()});
+populateSelects();
+</script>
+</body>
+</html>
